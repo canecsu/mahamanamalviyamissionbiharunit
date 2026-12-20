@@ -14,6 +14,15 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeMobileDropdown, setActiveMobileDropdown] = useState(null);
+  const [activeDesktopDropdown, setActiveDesktopDropdown] = useState(null);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  useEffect(() => {
+    setActiveDesktopDropdown(null);
+    setActiveMobileDropdown(null);
+    setMobileMenuOpen(false);
+    setProfileOpen(false);
+  }, [location.pathname]);
 
   // Scroll effect
   useEffect(() => {
@@ -94,7 +103,7 @@ const Header = () => {
               <div className={`shrink-0 bg-gradient-to-br from-[#F4C430] to-[#ffd700] rounded-full flex items-center justify-center overflow-hidden shadow-lg border-2 border-[#111111] group-hover:scale-105 transition-transform duration-300 ${scrolled ? 'w-9 h-9 md:w-11 md:h-11' : 'w-11 h-11 md:w-14 md:h-14'}`}>
                 <img src="malviyamissionbiharlogo.png" alt="Logo" className="w-[85%] h-[85%] object-contain" />
               </div>
-              <div className="hidden sm:block min-w-max">
+              <div className="hidden 2xl:block min-w-max">
                 <h1 
                   className={`text-white font-extrabold tracking-tight transition-all duration-300 group-hover:text-[#F4C430] leading-none whitespace-nowrap ${scrolled ? 'text-sm md:text-lg' : 'text-base md:text-xl'}`} 
                   style={getFont()}
@@ -105,22 +114,25 @@ const Header = () => {
             </Link>
 
             {/* --- CENTER: Desktop Navigation --- */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+            <nav className="hidden xl:flex items-center gap-0.5 min-w-0">
               {navLinks.map((link) => {
                 if (link.dropdown) {
                   const isAnyChildActive = link.items.some(item => location.pathname === item.path);
                   return (
-                    <div className="relative group" key={link.label}>
+                    <div className="relative" key={link.label} onMouseEnter={() => setActiveDesktopDropdown(link.label)} onMouseLeave={() => setActiveDesktopDropdown(null)}>
                       <button 
+                        type="button"
+                        aria-expanded={activeDesktopDropdown === link.label}
+                        onClick={() => setActiveDesktopDropdown(activeDesktopDropdown === link.label ? null : link.label)}
                         className={`flex items-center gap-1 relative whitespace-nowrap px-2.5 xl:px-3.5 py-2 rounded-full text-sm font-bold tracking-wide transition-all duration-300 ${
                           isAnyChildActive ? 'text-[#F4C430]' : 'text-gray-300 hover:text-white hover:bg-white/10'
                         }`}
                         style={getFont()}
                       >
                         {link.label}
-                        <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:-rotate-180" />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${activeDesktopDropdown === link.label ? 'rotate-180' : ''}`} />
                       </button>
-                      <div className="absolute top-full left-0 mt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 ease-out z-50">
+                      <div className={`absolute top-full left-0 pt-2 w-48 transition-all duration-150 z-50 ${activeDesktopDropdown === link.label ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
                         <div className="bg-[#1a1a1a] border border-white/10 rounded-xl shadow-2xl p-2 overflow-hidden backdrop-blur-xl">
                           {link.items.map(subItem => {
                             const isSubActive = location.pathname === subItem.path;
@@ -128,6 +140,7 @@ const Header = () => {
                               <Link 
                                 key={subItem.path} 
                                 to={subItem.path} 
+                                onClick={() => setActiveDesktopDropdown(null)}
                                 className={`block px-4 py-2.5 mb-1 last:mb-0 rounded-lg text-sm font-semibold transition-all ${
                                   isSubActive ? 'bg-[#F4C430] text-[#111111]' : 'text-gray-300 hover:bg-white/10 hover:text-white hover:translate-x-1'
                                 }`}
@@ -184,25 +197,19 @@ const Header = () => {
               </div>
 
               {/* Authentication Section (Desktop Only) */}
-              <div className="hidden lg:flex items-center ml-2 border-l border-white/10 pl-2">
+              <div className="hidden xl:flex items-center ml-1 border-l border-white/10 pl-2 relative">
                 {user ? (
-                  <div className="flex items-center gap-3 bg-white/5 border border-white/10 pl-4 pr-1.5 py-1.5 rounded-full">
-                    <span className="text-gray-300 text-sm font-medium" style={getFont()}>{t('ui.hello')} {user.name.split(' ')[0]}</span>
-                    
-                    {/* Admin Dashboard Link */}
-                    {user.role === 'admin' && (
-                      <Link to="/admin" className="flex items-center gap-1 text-[#F4C430] hover:text-white text-xs font-bold transition-colors uppercase tracking-wider bg-[#F4C430]/10 px-2 py-1 rounded-md">
-                        <ShieldAlert className="w-3 h-3" /> {t('ui.admin')}
-                      </Link>
-                    )}
-                    
-                    <button 
-                      onClick={logout} 
-                      className="bg-red-500/10 hover:bg-red-500 hover:text-white text-red-400 p-1.5 rounded-full transition-colors" 
-                      title={t('ui.logout')}
-                    >
-                      <LogOut className="w-4 h-4" />
+                  <div onMouseEnter={() => setProfileOpen(true)} onMouseLeave={() => setProfileOpen(false)}>
+                    <button type="button" onClick={() => setProfileOpen(!profileOpen)} aria-expanded={profileOpen} aria-label={t('ui.profileMenu')} className="flex items-center gap-1 rounded-full border border-white/15 bg-white/5 p-2 text-[#F4C430] hover:bg-white/10">
+                      <User className="w-5 h-5" /><ChevronDown className="w-3 h-3" />
                     </button>
+                    {profileOpen && <div className="absolute right-0 top-full pt-2 w-48 z-50">
+                      <div className="rounded-xl border border-white/10 bg-[#1a1a1a] p-2 shadow-2xl text-sm">
+                        <p className="px-3 py-2 text-white font-semibold truncate">{user.name}</p>
+                        {user.role === 'admin' && <Link to="/admin" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[#F4C430] hover:bg-white/10"><ShieldAlert className="w-4 h-4" />{t('ui.admin')}</Link>}
+                        <button type="button" onClick={() => { logout(); setProfileOpen(false); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-gray-200 hover:bg-white/10"><LogOut className="w-4 h-4" />{t('ui.logout')}</button>
+                      </div>
+                    </div>}
                   </div>
                 ) : (
                   <Link
@@ -218,7 +225,7 @@ const Header = () => {
               {/* Prominent "Join Us" Button (Desktop Only) */}
               <Link
                 to="/donation"
-                className="hidden lg:flex items-center gap-1.5 bg-gradient-to-r from-[#F4C430] to-[#ffd700] text-[#111111] px-4 xl:px-5 py-2 rounded-full font-extrabold text-sm hover:shadow-[0_0_20px_rgba(244,196,48,0.4)] transform hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap ml-1"
+                className="hidden xl:flex items-center gap-1.5 bg-gradient-to-r from-[#F4C430] to-[#ffd700] text-[#111111] px-4 py-2 rounded-full font-extrabold text-sm hover:shadow-[0_0_20px_rgba(244,196,48,0.4)] transform hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap ml-1"
                 style={getFont()}
               >
                 {t('nav.donation')}
@@ -227,7 +234,7 @@ const Header = () => {
 
               {/* Mobile Hamburger Toggle */}
               <button
-                className="lg:hidden text-[#F4C430] p-1.5 hover:bg-white/10 rounded-full transition-colors shrink-0"
+                className="xl:hidden text-[#F4C430] p-1.5 hover:bg-white/10 rounded-full transition-colors shrink-0"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={t('ui.toggleMenu')}
               >
@@ -239,7 +246,7 @@ const Header = () => {
 
         {/* --- MOBILE NAVIGATION OVERLAY --- */}
         <div 
-          className={`lg:hidden fixed inset-0 top-[65px] md:top-[73px] bg-[#111111]/98 backdrop-blur-xl border-t border-white/10 transition-all duration-300 ease-in-out ${
+          className={`xl:hidden fixed inset-0 top-[68px] md:top-[88px] bg-[#111111]/98 backdrop-blur-xl border-t border-white/10 transition-all duration-300 ease-in-out ${
             mobileMenuOpen ? 'opacity-100 visible translate-x-0' : 'opacity-0 invisible translate-x-full'
           }`}
         >
@@ -363,3 +370,4 @@ const Header = () => {
 };
 
 export default Header;
+

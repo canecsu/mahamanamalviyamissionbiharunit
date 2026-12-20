@@ -1,4 +1,6 @@
-const API_BASE = process.env.REACT_APP_ADMIN_API_URL || "https://mahamanamalviyamissionbiharunit.onrender.com";
+const API_BASE = process.env.NODE_ENV === "production"
+  ? "/api"
+  : (process.env.REACT_APP_ADMIN_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export async function getPublic(type) {
   const res = await fetch(`${API_BASE}/${type}`);
@@ -11,3 +13,4 @@ export async function getBlog(slug) {
   if (!res.ok) throw new Error("Blog not found");
   return res.json();
 }
+

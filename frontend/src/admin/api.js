@@ -1,4 +1,6 @@
-const API_BASE = process.env.REACT_APP_ADMIN_API_URL || "https://mahamanamalviyamissionbiharunit.onrender.com";
+const API_BASE = process.env.NODE_ENV === "production"
+  ? "/api"
+  : (process.env.REACT_APP_ADMIN_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
 export const CONTENT_TYPES = [
   "pages",
@@ -65,3 +67,5 @@ export function submitDonation(payload) {
 export function fetchBlogBySlug(slug) {
   return request(`/blogs/slug/${slug}`);
 }
+
+

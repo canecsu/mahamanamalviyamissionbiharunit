@@ -2,6 +2,8 @@ import "@/App.css";
 import "./i18n";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { Toaster } from "sonner";
+import { MessageCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 // Layout Components
 import Header from "./components/Header";
@@ -66,6 +68,7 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
 function Shell() {
   const location = useLocation();
   const admin = location.pathname.startsWith("/admin");
+  const { t } = useTranslation();
 
   return (
     <>
@@ -109,6 +112,10 @@ function Shell() {
 
       {/* Hide standard Footer on Admin routes */}
       {!admin && <Footer />}
+
+      <a href="https://wa.me/917209329329" target="_blank" rel="noopener noreferrer" aria-label={t('ui.whatsappContact')} title={t('ui.whatsappContact')} className="fixed bottom-5 right-5 z-[70] flex h-12 w-12 items-center justify-center rounded-full bg-[#111111] text-[#F4C430] shadow-lg ring-2 ring-[#F4C430] transition-transform hover:scale-110 md:bottom-7 md:right-7">
+        <MessageCircle className="h-6 w-6" />
+      </a>
       
       {/* Toast Notifications */}
       <Toaster position="top-right" richColors />
@@ -134,3 +141,4 @@ function App() {
 }
 
 export default App;
+
