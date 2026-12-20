@@ -41,7 +41,7 @@ const Home = () => {
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1671512226295-67a722ce5b6b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1Mjh8MHwxfHNlYXJjaHwxfHxCYW5hcmFzJTIwdW5pdmVyc2l0eXxlbnwwfHx8fDE3NzE0MTE0Mzd8MA&ixlib=rb-4.1.0&q=85"
-            alt="Hero Background"
+            alt={t('header.title')}
             className="w-full h-full object-cover transform scale-105 animate-slow-zoom"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/80 via-[#111111]/60 to-[#111111]/90 backdrop-blur-[2px]"></div>
@@ -84,17 +84,17 @@ const Home = () => {
                 <div className="flex items-center gap-8 pr-8">
                   <span>✨ {t('hero.newsText', 'Welcome to Mahamana Malviya Mission Bihar. Join us in our upcoming events and social initiatives.')}</span>
                   <span className="text-gray-300">•</span>
-                  <span>📅 Upcoming Event: Annual Gathering 2026 - Registrations now open!</span>
+                  <span>📅 {t('home.upcomingEvent')}</span>
                   <span className="text-gray-300">•</span>
-                  <span>🤝 Volunteer training camp scheduled for next month.</span>
+                  <span>🤝 {t('home.volunteerCamp')}</span>
                   <span className="text-gray-300">•</span>
                 </div>
                 <div className="flex items-center gap-8 pr-8" aria-hidden="true">
                   <span>✨ {t('hero.newsText', 'Welcome to Mahamana Malviya Mission Bihar. Join us in our upcoming events and social initiatives.')}</span>
                   <span className="text-gray-300">•</span>
-                  <span>📅 Upcoming Event: Annual Gathering 2026 - Registrations now open!</span>
+                  <span>📅 {t('home.upcomingEvent')}</span>
                   <span className="text-gray-300">•</span>
-                  <span>🤝 Volunteer training camp scheduled for next month.</span>
+                  <span>🤝 {t('home.volunteerCamp')}</span>
                   <span className="text-gray-300">•</span>
                 </div>
               </div>
@@ -116,7 +116,7 @@ const Home = () => {
               <div className="absolute inset-0 bg-[#F4C430] rounded-full transform translate-x-3 translate-y-3 group-hover:translate-x-4 group-hover:translate-y-4 transition-transform duration-500 opacity-60"></div>
               <img 
                 src="/Madan-Mohan-Malaviya.jpg" 
-                alt="Mahamana Madan Mohan Malaviya" 
+                alt={t('home.inspirationName')} 
                 className="relative w-full h-full object-cover rounded-full border-4 border-[#111111] shadow-lg z-10 grayscale-[15%] group-hover:grayscale-0 transition-all duration-500"
                 onError={(e) => { e.target.src = "https://upload.wikimedia.org/wikipedia/commons/4/4b/Madan_Mohan_Malaviya.jpg"; }}
               />
@@ -126,12 +126,12 @@ const Home = () => {
             <div className="flex-1 text-center md:text-left relative z-10">
               <div className="inline-flex items-center justify-center md:justify-start gap-3 mb-4">
                 <div className="w-8 h-[2px] bg-[#F4C430]"></div>
-                <span className="text-[#F4C430] font-bold uppercase tracking-widest text-xs" style={getFontStyle()}>Our Inspiration</span>
+                <span className="text-[#F4C430] font-bold uppercase tracking-widest text-xs" style={getFontStyle()}>{t('home.inspirationLabel')}</span>
                 <div className="w-8 h-[2px] bg-[#F4C430] md:hidden"></div>
               </div>
               
               <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-5 leading-tight" style={getFontStyle()}>
-                Mahamana Pandit <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F4C430] to-yellow-200">Madan Mohan Malaviya</span>
+                {t('home.inspirationName')}
               </h2>
               
               <blockquote className="text-lg md:text-xl text-gray-300 italic mb-5 leading-relaxed relative" style={getFontStyle()}>
@@ -163,7 +163,7 @@ const Home = () => {
               <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white z-10 aspect-[4/4] lg:aspect-[4/3] bg-gray-100">
                 <img
                   src="/lanka_e8105f8365.jpg"
-                  alt="About"
+                  alt={t('nav.about')}
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-[#111111]/20 group-hover:bg-transparent transition-colors duration-500"></div>
@@ -175,7 +175,7 @@ const Home = () => {
                 </div>
                 <div>
                   <p className="text-3xl font-extrabold text-[#111111]">10k+</p>
-                  <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Lives Impacted</p>
+                  <p className="text-sm font-medium text-gray-500 uppercase tracking-wide" style={getFontStyle()}>{t('home.impact')}</p>
                 </div>
               </div>
             </div>
@@ -184,7 +184,7 @@ const Home = () => {
             <div className="lg:pl-8">
               <div className="flex items-center gap-4 mb-6">
                 <div className="w-12 h-[3px] bg-[#F4C430] rounded-full"></div>
-                <span className="text-[#111111] font-bold uppercase tracking-[0.2em] text-sm" style={getFontStyle()}>Our Mission</span>
+                <span className="text-[#111111] font-bold uppercase tracking-[0.2em] text-sm" style={getFontStyle()}>{t('home.missionLabel')}</span>
               </div>
               
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#111111] mb-8 leading-[1.15]" style={getFontStyle()}>
@@ -199,11 +199,11 @@ const Home = () => {
               <div className="grid grid-cols-2 gap-6 mb-10">
                 <div className="flex items-start gap-3">
                   <div className="mt-1 bg-[#F4C430]/20 p-1.5 rounded-md"><Globe2 className="w-4 h-4 text-[#111111]" /></div>
-                  <span className="text-gray-800 font-medium">Statewide Reach</span>
+                  <span className="text-gray-800 font-medium" style={getFontStyle()}>{t('home.reach')}</span>
                 </div>
                 <div className="flex items-start gap-3">
                   <div className="mt-1 bg-[#F4C430]/20 p-1.5 rounded-md"><BookOpen className="w-4 h-4 text-[#111111]" /></div>
-                  <span className="text-gray-800 font-medium">Education First</span>
+                  <span className="text-gray-800 font-medium" style={getFontStyle()}>{t('home.educationFirst')}</span>
                 </div>
               </div>
               
@@ -239,7 +239,7 @@ const Home = () => {
                 <div className="w-16 h-16 bg-[#F4C430]/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-[#F4C430] group-hover:rotate-6 transition-all duration-300">
                   <card.icon className="w-8 h-8 text-[#F4C430] group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-2xl font-bold mb-4 text-[#111111]" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                <h3 className="text-2xl font-bold mb-4 text-[#111111]" style={getFontStyle()}>
                   {card.title}
                 </h3>
                 <p className="text-gray-600 leading-relaxed" style={getFontStyle()}>
@@ -257,10 +257,10 @@ const Home = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:divide-x divide-gray-800/50">
             {[
-              { number: '5+', label: currentLanguage === 'hi' ? 'वर्षों की संगठन' : 'Years of Organization' },
-              { number: '500+', label: currentLanguage === 'hi' ? 'सदस्य' : 'Members' },
-              { number: '50+', label: currentLanguage === 'hi' ? 'कार्यक्रम' : 'Programs' },
-              { number: '10000+', label: currentLanguage === 'hi' ? 'लाभार्थी' : 'Beneficiaries' }
+              { number: '5+', label: t('home.stats.0') },
+              { number: '500+', label: t('home.stats.1') },
+              { number: '50+', label: t('home.stats.2') },
+              { number: '10000+', label: t('home.stats.3') }
             ].map((stat, index) => (
               <div key={index} className="text-center group px-4">
                 <div className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-[#F4C430] to-yellow-600 mb-4 transform group-hover:scale-110 transition-transform duration-300" style={{ fontFamily: 'Poppins, sans-serif' }}>
@@ -286,7 +286,7 @@ const Home = () => {
           <div className="absolute inset-0 bg-[#F4C430] rounded-[2rem] transform translate-x-2 translate-y-2 md:translate-x-4 md:translate-y-4 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
           <img
             src="bipin.jpeg"
-            alt="Director"
+            alt={t('leadership.leaderName')}
             className="relative w-full aspect-[4/5] object-cover rounded-[2rem] shadow-xl z-10 grayscale-[10%] group-hover:grayscale-0 transition-all duration-500"
           />
         </div>
@@ -295,7 +295,7 @@ const Home = () => {
         <div className="w-full lg:w-3/5 text-center lg:text-left px-2 md:px-0">
           <div className="flex items-center justify-center lg:justify-start gap-3 mb-4 md:mb-6">
             <UserCircle2 className="w-5 h-5 text-[#F4C430]" />
-            <span className="text-[#F4C430] font-bold text-xs md:text-sm uppercase tracking-widest" style={{ fontFamily: 'Poppins, sans-serif' }}>
+            <span className="text-[#F4C430] font-bold text-xs md:text-sm uppercase tracking-widest" style={getFontStyle()}>
               {t('leadership.heading', 'Leadership')}
             </span>
           </div>
@@ -341,7 +341,7 @@ const Home = () => {
             <div className="flex flex-col md:flex-row items-center p-8 md:p-16 gap-12 relative z-10">
               <div className="w-full md:w-3/5 text-left">
                 <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight" style={getFontStyle()}>
-                  Support <span className="text-[#F4C430]">Mahamana Malviya Mission</span> Bihar
+                  {t('home.donationHeading')}
                 </h2>
                 <p className="text-gray-300 text-lg mb-8 leading-relaxed" style={getFontStyle()}>
                   {t('donation.description') || 'Your generous contributions help us sustain our programs and reach more people in need. Scan the QR code to make a secure donation.'}
@@ -351,7 +351,7 @@ const Home = () => {
                     <QrCode className="w-6 h-6 text-[#111111]" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-300 uppercase tracking-wider mb-1">Official UPI ID</p>
+                    <p className="text-xs text-gray-300 uppercase tracking-wider mb-1" style={getFontStyle()}>{t('home.officialUpi')}</p>
                     <p className="font-mono font-bold text-white text-lg tracking-wide">
                       7209329329m@pnb
                     </p>
@@ -363,14 +363,14 @@ const Home = () => {
                 <div className="bg-white p-6 md:p-8 rounded-[2rem] shadow-2xl transform hover:-translate-y-2 transition-transform duration-300">
                   <img
                     src="qr.jpeg"
-                    alt="Donation QR Code"
+                    alt={t('donation.qrAlt')}
                     className="w-48 h-48 md:w-56 md:h-56 object-contain rounded-xl"
                   />
                   <div className="mt-6 text-center">
                     <p className="text-[#111111] font-extrabold uppercase tracking-widest text-sm" style={getFontStyle()}>
                       {t('donation.scanToDonate') || 'Scan to Donate'}
                     </p>
-                    <p className="text-gray-500 font-medium text-xs mt-2">Accepts all UPI apps</p>
+                    <p className="text-gray-500 font-medium text-xs mt-2" style={getFontStyle()}>{t('home.upiApps')}</p>
                   </div>
                 </div>
               </div>

@@ -6,33 +6,36 @@ import {
   ShoppingBag, UserRound, UsersRound, Video, X, ExternalLink,
 } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
+import { useTranslation } from "react-i18next";
 import Dashboard from "./Dashboard";
 import PagesManager from "./PagesManager";
 import "./admin.css";
 
 const navigation = [
-  { label: "Dashboard", path: "/admin", icon: LayoutDashboard, end: true },
-  { label: "Pages", path: "/admin/pages", icon: FileText },
-  { label: "Gallery", path: "/admin/gallery", icon: Image },
-  { label: "Members", path: "/admin/members", icon: UsersRound },
-  { label: "News", path: "/admin/news", icon: Newspaper },
-  { label: "Activities", path: "/admin/activities", icon: Flag },
-  { label: "Events", path: "/admin/events", icon: CalendarDays },
-  { label: "Blogs", path: "/admin/blogs", icon: PenLine },
-  { label: "Video Tour", path: "/admin/videos", icon: Video },
-  { label: "Store", path: "/admin/store", icon: ShoppingBag },
-  { label: "Donations", path: "/admin/donations", icon: HeartHandshake },
+  { label: "dashboard", path: "/admin", icon: LayoutDashboard, end: true },
+  { label: "pages", path: "/admin/pages", icon: FileText },
+  { label: "gallery", path: "/admin/gallery", icon: Image },
+  { label: "members", path: "/admin/members", icon: UsersRound },
+  { label: "news", path: "/admin/news", icon: Newspaper },
+  { label: "activities", path: "/admin/activities", icon: Flag },
+  { label: "events", path: "/admin/events", icon: CalendarDays },
+  { label: "blogs", path: "/admin/blogs", icon: PenLine },
+  { label: "videos", path: "/admin/videos", icon: Video },
+  { label: "store", path: "/admin/store", icon: ShoppingBag },
+  { label: "donations", path: "/admin/donations", icon: HeartHandshake },
 ];
 
 function Protected({ children }) {
+  const { t } = useTranslation();
   const { user, loading } = useAuth();
   if (loading) {
-    return <div className="mm-admin-loading" role="status">Checking administrator access...</div>;
+    return <div className="mm-admin-loading" role="status">{t('admin.checking')}</div>;
   }
   return user?.role === "admin" ? children : <Navigate to="/auth" replace />;
 }
 
 function AdminLayout({ children }) {
+  const { t, i18n } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const { logout, user } = useAuth();
   const navigate = useNavigate();
@@ -47,42 +50,51 @@ function AdminLayout({ children }) {
     navigate("/auth", { replace: true });
   };
 
+  const changeLanguage = (language) => {
+    i18n.changeLanguage(language);
+    localStorage.setItem('language', language);
+  };
+
   return (
     <div className="mm-admin-root">
       <header className="mm-admin-header">
-        <button className="mm-mobile-menu" type="button" aria-label="Open admin navigation" aria-expanded={menuOpen}
+        <button className="mm-mobile-menu" type="button" aria-label={t('admin.menu')} aria-expanded={menuOpen}
           onClick={() => setMenuOpen(true)}>
           <Menu size={23} />
         </button>
 
-        <Link to="/admin" className="mm-admin-brand" aria-label="Mahamana Malaviya Mission Bihar Unit Admin home">
-          <img src="/malviyamissionbiharlogo.png" alt="Mahamana Malaviya Mission Bihar Unit logo" />
+        <Link to="/admin" className="mm-admin-brand" aria-label={t('admin.dashboard')}>
+          <img src="/malviyamissionbiharlogo.png" alt={t('header.title')} />
           <span className="mm-admin-brand-rule" />
           <span className="mm-admin-brand-copy">
             <strong lang="hi">महामना मालवीय मिशन</strong>
-            <small lang="hi">बिहार इकाई <span className="mm-admin-dot">•</span> <span lang="en">ADMIN PANEL</span></small>
+            <small>बिहार इकाई <span className="mm-admin-dot">•</span> {t('admin.panel')}</small>
           </span>
         </Link>
 
         <div className="mm-admin-header-right">
-          <span className="mm-admin-security"><ShieldCheck size={16}/> Secure workspace</span>
-          <Link className="mm-admin-site-link" to="/" title="Open website homepage">
-            View website <ExternalLink size={14} />
+          <span className="mm-admin-security"><ShieldCheck size={16}/> {t('admin.secure')}</span>
+          <div className="flex items-center gap-1 rounded-full border border-gray-300 px-1 py-0.5 text-xs font-bold" aria-label="Language">
+            <button type="button" onClick={() => changeLanguage('hi')} aria-pressed={i18n.language === 'hi'} className={i18n.language === 'hi' ? 'rounded-full bg-[#F4C430] px-2 py-1 text-black' : 'px-2 py-1'}>हिंदी</button>
+            <button type="button" onClick={() => changeLanguage('en')} aria-pressed={i18n.language === 'en'} className={i18n.language === 'en' ? 'rounded-full bg-[#F4C430] px-2 py-1 text-black' : 'px-2 py-1'}>ENG</button>
+          </div>
+          <Link className="mm-admin-site-link" to="/" title={t('admin.viewSite')}>
+            {t('admin.viewSite')} <ExternalLink size={14} />
           </Link>
-          <div className="mm-admin-profile" title="Signed in as administrator">
+          <div className="mm-admin-profile" title={t('admin.administrator')}>
             <span className="mm-admin-profile-icon"><UserRound size={21}/></span>
-            <span className="mm-admin-profile-text"><strong>{user?.name || "Admin"}</strong><small>Administrator</small></span>
+            <span className="mm-admin-profile-text"><strong>{user?.name || t('ui.admin')}</strong><small>{t('admin.administrator')}</small></span>
           </div>
         </div>
       </header>
 
       <div className="mm-admin-body">
-        {menuOpen && <button type="button" className="mm-admin-overlay" aria-label="Close navigation"
+        {menuOpen && <button type="button" className="mm-admin-overlay" aria-label={t('ui.close')}
           onClick={() => setMenuOpen(false)} />}
-        <aside className={"mm-admin-sidebar" + (menuOpen ? " is-open" : "")} aria-label="Admin navigation">
+        <aside className={"mm-admin-sidebar" + (menuOpen ? " is-open" : "")} aria-label={t('admin.menu')}>
           <div className="mm-admin-nav-head">
-            <span>MENU</span>
-            <button type="button" onClick={() => setMenuOpen(false)} className="mm-admin-nav-close" aria-label="Close navigation">
+            <span>{t('admin.menu')}</span>
+            <button type="button" onClick={() => setMenuOpen(false)} className="mm-admin-nav-close" aria-label={t('ui.close')}>
               <X size={20} />
             </button>
           </div>
@@ -91,15 +103,15 @@ function AdminLayout({ children }) {
               <NavLink key={path} to={path} end={end}
                 className={({isActive}) => "mm-admin-nav-link" + (isActive ? " is-active" : "")}>
                 <Icon size={19} strokeWidth={1.85} />
-                <span>{label}</span>
+                <span>{t(`admin.navigation.${label}`)}</span>
                 <ChevronRight className="mm-admin-link-chevron" size={15}/>
               </NavLink>
             ))}
           </nav>
           <div className="mm-admin-sidebar-bottom">
-            <div className="mm-admin-side-caption"><BookOpenText size={16}/> Mission website management</div>
+            <div className="mm-admin-side-caption"><BookOpenText size={16}/> {t('admin.management')}</div>
             <button className="mm-admin-logout" type="button" onClick={signOut}>
-              <LogOut size={18}/> Logout
+              <LogOut size={18}/> {t('admin.logout')}
             </button>
           </div>
         </aside>

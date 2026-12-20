@@ -49,23 +49,23 @@ const Join = () => {
   const benefits = [
     {
       icon: Heart,
-      title: currentLanguage === 'hi' ? 'सामाजिक प्रभाव' : 'Social Impact',
-      desc: currentLanguage === 'hi' ? 'शिक्षा और समाज कल्याण के अभियानों में सीधा योगदान दें।' : 'Contribute directly to education and social welfare campaigns.'
+      title: t('ui.socialImpact'),
+      desc: t('ui.socialImpactDesc')
     },
     {
       icon: Users,
-      title: currentLanguage === 'hi' ? 'मजबूत नेटवर्क' : 'Strong Network',
-      desc: currentLanguage === 'hi' ? 'समर्पित और समान विचारधारा वाले लोगों के समुदाय से जुड़ें।' : 'Connect with a community of dedicated, like-minded individuals.'
+      title: t('ui.strongNetwork'),
+      desc: t('ui.strongNetworkDesc')
     },
     {
       icon: BookOpen,
-      title: currentLanguage === 'hi' ? 'सांस्कृतिक कार्यक्रम' : 'Cultural Events',
-      desc: currentLanguage === 'hi' ? 'हमारे विशेष सेमिनार और आयोजनों में भाग लेने का अवसर।' : 'Exclusive opportunities to participate in our seminars and events.'
+      title: t('ui.culturalEvents'),
+      desc: t('ui.culturalEventsDesc')
     },
     {
       icon: ShieldCheck,
-      title: currentLanguage === 'hi' ? 'विरासत का संरक्षण' : 'Preserve Heritage',
-      desc: currentLanguage === 'hi' ? 'महामना मालवीय जी के आदर्शों को आगे बढ़ाने में भागीदार बनें।' : 'Become a partner in carrying forward the ideals of Mahamana Malaviya ji.'
+      title: t('ui.preserveHeritage'),
+      desc: t('ui.preserveHeritageDesc')
     }
   ];
 
@@ -79,7 +79,7 @@ const Join = () => {
           <div className="inline-flex items-center justify-center gap-2 mb-4">
             <div className="w-10 h-[2px] bg-[#F4C430]"></div>
             <span className="text-[#F4C430] font-bold uppercase tracking-widest text-sm" style={getFont()}>
-              {currentLanguage === 'hi' ? 'हमारे साथ जुड़ें' : 'Join Our Mission'}
+              {t('ui.joinEyebrow')}
             </span>
             <div className="w-10 h-[2px] bg-[#F4C430]"></div>
           </div>
@@ -104,7 +104,7 @@ const Join = () => {
                 <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#F4C430] to-yellow-200"></div>
                 
                 <h2 className="text-2xl font-bold text-[#111111] mb-8" style={getFont()}>
-                  {currentLanguage === 'hi' ? 'सदस्यता फॉर्म भरें' : 'Fill Membership Form'}
+                  {t('ui.joinForm')}
                 </h2>
 
                 <form onSubmit={handleSubmit} className="space-y-6">
@@ -245,7 +245,7 @@ const Join = () => {
                     </button>
                     <p className="text-center text-xs text-gray-500 mt-4 flex items-center justify-center gap-1">
                       <ShieldCheck className="w-4 h-4" /> 
-                      {currentLanguage === 'hi' ? 'आपकी जानकारी पूरी तरह सुरक्षित है।' : 'Your information is completely secure.'}
+                      {t('ui.privacyNote')}
                     </p>
                   </div>
                 </form>
@@ -261,7 +261,7 @@ const Join = () => {
 
                 <div className="relative z-10">
                   <h2 className="text-3xl font-bold text-white mb-2" style={getFont()}>
-                    {currentLanguage === 'hi' ? 'सदस्य क्यों बनें?' : 'Why Become a Member?'}
+                    {t('ui.whyJoin')}
                   </h2>
                   <div className="w-16 h-1 bg-[#F4C430] mb-8 rounded-full"></div>
 
@@ -288,10 +288,7 @@ const Join = () => {
                     <div className="flex gap-3">
                       <CheckCircle className="text-[#F4C430] w-6 h-6 shrink-0" />
                       <p className="text-gray-300 text-sm italic leading-relaxed" style={getFont()}>
-                        {currentLanguage === 'hi' 
-                          ? '"एकजुट होकर हम समाज में सकारात्मक बदलाव ला सकते हैं। आज ही हमारी संस्था से जुड़ें और बदलाव का हिस्सा बनें।"'
-                          : '"Together we can bring positive change in society. Join our organization today and be a part of the change."'
-                        }
+                        "{t('ui.joinQuote')}"
                       </p>
                     </div>
                   </div>

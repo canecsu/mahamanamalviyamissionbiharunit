@@ -53,7 +53,7 @@ const Header = () => {
 
   const navLinks = [
     {
-      label: currentLanguage === 'hi' ? 'हमारे बारे में' : 'About Us',
+      label: t('nav.about'),
       dropdown: true,
       items: [
         { path: '/about', label: t('nav.about') },
@@ -63,17 +63,17 @@ const Header = () => {
     },
     { path: '/activities', label: t('nav.activities') },
     {
-      label: currentLanguage === 'hi' ? 'मीडिया' : 'Media',
+      label: t('ui.media'),
       dropdown: true,
       items: [
-        { path: '/news', label: 'News' },
-        { path: '/events', label: 'Events' },
-        { path: '/blog', label: 'Blog' },
-        { path: '/video-tour', label: 'Video Tour' },
+        { path: '/news', label: t('ui.news') },
+        { path: '/events', label: t('ui.events') },
+        { path: '/blog', label: t('ui.blog') },
+        { path: '/video-tour', label: t('ui.videoTour') },
         { path: '/gallery', label: t('nav.gallery') }
       ]
     },
-    { path: '/store', label: 'Store' },
+    { path: '/store', label: t('ui.store') },
     { path: '/contact', label: t('nav.contact') }
   ];
 
@@ -187,19 +187,19 @@ const Header = () => {
               <div className="hidden lg:flex items-center ml-2 border-l border-white/10 pl-2">
                 {user ? (
                   <div className="flex items-center gap-3 bg-white/5 border border-white/10 pl-4 pr-1.5 py-1.5 rounded-full">
-                    <span className="text-gray-300 text-sm font-medium">Hi, {user.name.split(' ')[0]}</span>
+                    <span className="text-gray-300 text-sm font-medium" style={getFont()}>{t('ui.hello')} {user.name.split(' ')[0]}</span>
                     
                     {/* Admin Dashboard Link */}
                     {user.role === 'admin' && (
                       <Link to="/admin" className="flex items-center gap-1 text-[#F4C430] hover:text-white text-xs font-bold transition-colors uppercase tracking-wider bg-[#F4C430]/10 px-2 py-1 rounded-md">
-                        <ShieldAlert className="w-3 h-3" /> Admin
+                        <ShieldAlert className="w-3 h-3" /> {t('ui.admin')}
                       </Link>
                     )}
                     
                     <button 
                       onClick={logout} 
                       className="bg-red-500/10 hover:bg-red-500 hover:text-white text-red-400 p-1.5 rounded-full transition-colors" 
-                      title="Logout"
+                      title={t('ui.logout')}
                     >
                       <LogOut className="w-4 h-4" />
                     </button>
@@ -210,7 +210,7 @@ const Header = () => {
                     className="flex items-center gap-1.5 text-gray-300 hover:text-[#F4C430] px-3 py-2 text-sm font-bold transition-all"
                   >
                     <User className="w-4 h-4" />
-                    Login
+                    {t('ui.login')}
                   </Link>
                 )}
               </div>
@@ -229,7 +229,7 @@ const Header = () => {
               <button
                 className="lg:hidden text-[#F4C430] p-1.5 hover:bg-white/10 rounded-full transition-colors shrink-0"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                aria-label="Toggle menu"
+                aria-label={t('ui.toggleMenu')}
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -321,7 +321,7 @@ const Header = () => {
                     </div>
                     {user.role === 'admin' && (
                       <Link to="/admin" onClick={() => setMobileMenuOpen(false)} className="text-[#F4C430] text-xs font-bold uppercase tracking-wide bg-[#F4C430]/10 px-2 py-1 rounded">
-                        Admin
+                        {t('ui.admin')}
                       </Link>
                     )}
                   </div>
@@ -329,7 +329,7 @@ const Header = () => {
                     onClick={() => { logout(); setMobileMenuOpen(false); }}
                     className="flex items-center justify-center gap-2 w-full bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white border border-red-500/30 p-3 rounded-lg font-bold transition-colors"
                   >
-                    <LogOut className="w-5 h-5" /> Logout
+                    <LogOut className="w-5 h-5" /> {t('ui.logout')}
                   </button>
                 </div>
               ) : (
@@ -338,7 +338,7 @@ const Header = () => {
                   className="flex items-center justify-center gap-2 w-full bg-white/10 text-white border border-white/20 p-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <User className="w-5 h-5" /> Login / Register
+                  <User className="w-5 h-5" /> {t('ui.loginRegister')}
                 </Link>
               )}
 
@@ -348,7 +348,7 @@ const Header = () => {
                 style={getFont()}
                 onClick={() => setMobileMenuOpen(false)}
               >
-                {t('nav.join')}
+                {t('nav.donation')}
                 <ChevronRight className="w-5 h-5" />
               </Link>
             </div>

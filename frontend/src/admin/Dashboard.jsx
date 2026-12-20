@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight, CalendarDays, Flag, HeartHandshake, Image,
@@ -17,13 +18,14 @@ const modules = [
 ];
 
 const quickActions = [
-  { label: "Add News", path: "/admin/news", icon: Plus, tone: "maroon" },
-  { label: "Add Activity", path: "/admin/activities", icon: Flag, tone: "gold" },
-  { label: "Add Event", path: "/admin/events", icon: CalendarDays, tone: "light" },
-  { label: "Upload Gallery", path: "/admin/gallery", icon: Image, tone: "light" },
+  { label: "addNews", path: "/admin/news", icon: Plus, tone: "maroon" },
+  { label: "addActivity", path: "/admin/activities", icon: Flag, tone: "gold" },
+  { label: "addEvent", path: "/admin/events", icon: CalendarDays, tone: "light" },
+  { label: "uploadGallery", path: "/admin/gallery", icon: Image, tone: "light" },
 ];
 
 export default function Dashboard() {
+  const { t } = useTranslation();
   const [counts, setCounts] = useState({});
   const [failed, setFailed] = useState(false);
 
@@ -47,42 +49,42 @@ export default function Dashboard() {
   return (
     <div className="mm-dashboard">
       <div className="mm-dashboard-intro">
-        <span className="mm-dashboard-eyebrow">MAHAMANA MALAVIYA MISSION · BIHAR UNIT</span>
-        <h1>Welcome to <span>Admin Dashboard</span></h1>
-        <p>Manage website content, members, events and mission activities.</p>
+        <span className="mm-dashboard-eyebrow">{t('leadership.subpost')}</span>
+        <h1>{t('admin.welcome')} <span>{t('admin.dashboard')}</span></h1>
+        <p>{t('admin.intro')}</p>
       </div>
 
-      <section aria-label="Website content overview">
+      <section aria-label={t('admin.overview')}>
         <div className="mm-dashboard-section-heading">
-          <h2>Content overview</h2>
-          <span>At a glance</span>
+          <h2>{t('admin.overview')}</h2>
+          <span>{t('admin.glance')}</span>
         </div>
         <div className="mm-dashboard-stats">
           {modules.map(({ key, label, icon: Icon, tone, path }) => (
             <Link to={path} key={key} className={"mm-stat-card mm-stat-" + tone}
-              aria-label={label + ": " + (counts[key] ?? "not available") + ". Open manager"}>
+              aria-label={t(`admin.navigation.${key}`) + ": " + (counts[key] ?? "—")}>
               <div className="mm-stat-icon"><Icon size={26} strokeWidth={1.9} /></div>
               <div className="mm-stat-data">
-                <span className="mm-stat-label">{label}</span>
+                <span className="mm-stat-label">{t(`admin.navigation.${key}`)}</span>
                 <strong>{counts[key] === undefined ? "—" : counts[key] === null ? "—" : counts[key]}</strong>
               </div>
               <ArrowUpRight className="mm-stat-arrow" size={16} />
             </Link>
           ))}
         </div>
-        {failed && <p role="alert" className="mm-stat-error">Some counts could not be loaded. Check your connection or sign in again.</p>}
+        {failed && <p role="alert" className="mm-stat-error">{t('admin.countsError')}</p>}
       </section>
 
-      <section className="mm-dashboard-actions" aria-label="Quick actions">
+      <section className="mm-dashboard-actions" aria-label={t('admin.quickActions')}>
         <div className="mm-dashboard-section-heading">
-          <h2>Quick Actions</h2>
-          <span>Start managing content</span>
+          <h2>{t('admin.quickActions')}</h2>
+          <span>{t('admin.start')}</span>
         </div>
         <div className="mm-dashboard-quick-grid">
           {quickActions.map(({ label, path, icon: Icon, tone }) => (
             <Link to={path} key={path} className={"mm-quick-action mm-quick-" + tone}>
               <span className="mm-quick-icon"><Icon size={23} strokeWidth={2} /></span>
-              <span>{label}</span>
+              <span>{t(`admin.${label}`)}</span>
               <ArrowUpRight size={15} className="mm-quick-arrow" />
             </Link>
           ))}
@@ -92,7 +94,7 @@ export default function Dashboard() {
       <div className="mm-dashboard-gate" aria-hidden="true">
         <img src="/admin-bhu-gate-watercolor.svg" alt="" loading="lazy" />
       </div>
-      <p className="mm-dashboard-footer-note">Mahamana Malaviya Mission · Bihar Unit <span>•</span> Website Administration</p>
+      <p className="mm-dashboard-footer-note">{t('leadership.subpost')} <span>•</span> {t('admin.websiteAdministration')}</p>
     </div>
   );
 }

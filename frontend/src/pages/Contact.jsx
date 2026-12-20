@@ -95,13 +95,13 @@ const Contact = () => {
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Office Location"
+                title={t('contact.office')}
               ></iframe>
             </div>
           </div>
           <div className="mt-10 border-t border-gray-100 pt-7 flex flex-col sm:flex-row justify-center items-center gap-4">
             <span className="text-gray-700 font-semibold">
-              {currentLanguage === 'hi' ? 'सोशल मीडिया पर हमसे जुड़ें' : 'Connect with us on social media'}
+              {t('ui.connectSocial')}
             </span>
             <div className="flex items-center gap-3">
               {[
