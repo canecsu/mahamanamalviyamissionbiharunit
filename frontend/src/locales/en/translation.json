@@ -16,7 +16,7 @@
   },
   "hero": {
     "welcome": "Mahamana Malaviya Mission (Bihar Unit)",
-    "ready": "Welcomes You All",
+    "ready": "Advancing education, service, and cultural values in the spirit of Mahamana.",
     "mission": "",
     "joinBtn": "Become a member",
     "learnMoreBtn": "Learn More",
@@ -116,14 +116,16 @@
     "heading": "Visionary Leadership & Organizational Strength",
     "leaderName": "Shri Bipin Kumar Singh",
     "post": "President",
-    "subpost": "Mahamana Malviya Mission (Bihar Unit)",
+    "subpost": "Mahamana Malaviya Mission (Bihar Unit)",
     "philosophy": "His leadership style is rooted in coordination, communication, and positive engagement. He envisions the mission not merely as an organization that conducts programs, but as a powerful ideological movement dedicated to nation-building.",
     "achievements": [
       "The organizational structure has been strengthened",
       "Youth participation has significantly increased",
       "District-level units have been expanded and made more active"
     ],
-    "idealsPromotion": "He firmly believes that education, values, and service to the nation form the foundation of a strong India. He presents Malaviya Ji’s principles in a modern context, inspiring the younger generation."
+    "idealsPromotion": "He firmly believes that education, values, and service to the nation form the foundation of a strong India. He presents Malaviya Ji’s principles in a modern context, inspiring the younger generation.",
+    "homeExcerpt": "Shri Bipin Kumar Singh sees education, values, and service to the nation as the foundation of a strong society. Under his leadership, the mission engages young people in service and social harmony across Bihar.",
+    "readFull": "Read Full Message →"
   },
   "team": {
     "heading": "Our Team – Bihar Unit",
@@ -208,8 +210,19 @@
     "upi": "UPI ID",
     "qrAlt": "Donation QR code",
     "description": "Support the Vision of Service and Education",
-    "upiLabel": "7209329329m.pnb",
-    "scanToDonate": "Scan to Donate"
+    "upiLabel": "7209329329m@pnb",
+    "scanToDonate": "Scan to Donate",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "copyFailed": "Could not copy",
+    "bankTransfer": "Bank Transfer (NEFT / RTGS / IMPS)",
+    "accountName": "Account Name",
+    "accountNumber": "Account Number",
+    "ifsc": "IFSC Code",
+    "accountType": "Account Type",
+    "bankName": "Bank and Branch",
+    "receiptNote": "Share your payment details to request a donation receipt. Please confirm tax information with the office.",
+    "shareScreenshot": "Share Screenshot for Receipt"
   },
   "join": {
     "heading": "Join this Noble Mission",
@@ -233,7 +246,7 @@
     "heading": "Contact Us",
     "office": "Office Address",
     "officeAddress": "Ground floor, Ambika Block, Hari Nagar at NH-139, Phulwari sharif, Patna-801505",
-    "phone": "+91 79923 62557, +91 72093 29329",
+    "phone": "Phone / Helpline",
     "email": "mmmbiharunit@gmail.com",
     "hours": "Office Hours",
     "hoursText": "Monday - Saturday: 10:00 AM - 6:00 PM"
@@ -245,12 +258,20 @@
     "missionLabel": "Our Mission",
     "reach": "Statewide Reach",
     "educationFirst": "Education First",
-    "stats": ["Years of Organization", "Members", "Programs", "Beneficiaries"],
-    "donationHeading": "Support Mahamana Malviya Mission Bihar",
+    "stats": [
+      "Years of Organization",
+      "Members",
+      "Programs",
+      "Beneficiaries"
+    ],
+    "donationHeading": "Support Mahamana Malaviya Mission Bihar",
     "officialUpi": "Official UPI ID",
     "upiApps": "Accepts all UPI apps",
     "upcomingEvent": "Upcoming Event: Annual Gathering 2026 — Registrations now open!",
-    "volunteerCamp": "Volunteer training camp scheduled for next month."
+    "volunteerCamp": "Volunteer training camp scheduled for next month.",
+    "majorPrograms": "Flagship Initiatives & Major Programs",
+    "majorProgramsIntro": "Programs and milestones of the Bihar Unit",
+    "majorProgramsEmpty": "Details of our major programs will be available soon."
   },
   "malviya": {
     "quote": "A truly educated person is one who is guided by the light of knowledge and driven by a heart full of compassion.",
@@ -258,8 +279,18 @@
   },
   "mahamanaUi": {
     "founder": "Visionary Founder",
-    "roles": ["Educationist", "Freedom Fighter", "Journalist", "Reformer", "Karmayogi"],
-    "timeline": ["Early Life", "Career Trajectory", "Political Leadership"],
+    "roles": [
+      "Educationist",
+      "Freedom Fighter",
+      "Journalist",
+      "Reformer",
+      "Karmayogi"
+    ],
+    "timeline": [
+      "Early Life",
+      "Career Trajectory",
+      "Political Leadership"
+    ],
     "dream": "The Dream",
     "fundraising": "The Great Beggar"
   },
@@ -267,7 +298,12 @@
     "eyebrow": "The People Behind The Mission",
     "heading": "Our Dedicated Team",
     "intro": "Meet the leaders, secretaries, and advisors who guide our organization towards its goals.",
-    "groups": ["Board of Patrons", "Core Leadership", "Working Committee", "Advisory Committee"],
+    "groups": [
+      "Board of Patrons",
+      "Core Leadership",
+      "Working Committee",
+      "Advisory Committee"
+    ],
     "names": {
       "1": "Bipin Kumar Singh",
       "2": "Satya Srivastava",
@@ -384,7 +420,13 @@
     "preserveHeritage": "Preserve Heritage",
     "preserveHeritageDesc": "Help carry forward Mahamana Malaviya's ideals.",
     "connectSocial": "Connect with us on social media",
-    "designedBy": "Designed & Managed by"
+    "designedBy": "Designed & Managed by",
+    "profileMenu": "Profile and admin menu",
+    "whatsappContact": "Contact us on WhatsApp",
+    "galleryRetryMessage": "The gallery is temporarily unavailable. Please try again.",
+    "retry": "Try again",
+    "emptySection": "Updates for this section will be published soon.",
+    "contentLoadError": "This content is temporarily unavailable. Please try again later."
   },
   "admin": {
     "navigation": {
@@ -476,3 +518,4 @@
     "tagline": "Education, Values, Nation Building"
   }
 }
+

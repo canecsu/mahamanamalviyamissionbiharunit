@@ -148,7 +148,12 @@ const Team = () => {
                           className="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                           onError={(e) => { 
                             e.target.onerror = null; 
-                            e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=F4C430&color=111111&size=256&font-size=0.33`;
+                            const avatarName = member.name
+                              .replace(/\b(?:Shri|Shree|Smt|Dr|Prof|Er|Mr|Mrs|Ms)\.?\b/gi, ' ')
+                              .replace(/[,\s]+(?:IAS|IPS|IRS|Retd)\.?\s*$/gi, ' ')
+                              .replace(/[(),]/g, ' ')
+                              .trim().replace(/\s+/g, ' ');
+                            e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(avatarName)}&background=F4C430&color=111111&size=256&font-size=0.33`;
                           }} 
                         />
                       </div>
@@ -177,3 +182,4 @@ const Team = () => {
 };
 
 export default Team;
+

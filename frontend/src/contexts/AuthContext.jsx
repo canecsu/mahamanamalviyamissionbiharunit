@@ -11,8 +11,9 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('access_token') || null);
   const [loading, setLoading] = useState(true);
 
-  // FIXED: Hardcoded live Render URL so it never tries to use localhost on Vercel
-  const API_BASE_URL = 'https://mahamanamalviyamissionbiharunit.onrender.com';
+  const API_BASE_URL = process.env.NODE_ENV === 'production'
+    ? '/api'
+    : (process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:8000').replace(/\/$/, '');
 
   // Check token validity on app load
   useEffect(() => {
@@ -99,3 +100,5 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
+
+

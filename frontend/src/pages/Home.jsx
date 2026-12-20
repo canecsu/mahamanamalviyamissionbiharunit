@@ -1,11 +1,21 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Newspaper, UserCircle2, BookOpen, HeartHandshake, Globe2, QrCode, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { getPublic } from '../lib/contentApi';
 
 const Home = () => {
   const { t, i18n } = useTranslation();
   const currentLanguage = i18n.language;
+  const [majorEvents, setMajorEvents] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    getPublic('events').then((events) => {
+      if (mounted) setMajorEvents(Array.isArray(events) ? events.slice(0, 3) : []);
+    }).catch(() => {});
+    return () => { mounted = false; };
+  }, []);
 
   // Font styling helper
   const getFontStyle = (delay = '') => ({
@@ -44,16 +54,16 @@ const Home = () => {
             alt={t('header.title')}
             className="w-full h-full object-cover transform scale-105 animate-slow-zoom"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/80 via-[#111111]/60 to-[#111111]/90 backdrop-blur-[2px]"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/75 via-[#111111]/55 to-[#111111]/85"></div>
         </div>
         
         <div className="container mx-auto px-4 z-10 text-center flex flex-col items-center">
           <h2 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 animate-fade-in-up leading-tight drop-shadow-lg" style={getFontStyle('0.1s')}>
             {t('hero.welcome')}
           </h2>
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 animate-fade-in-up leading-tight drop-shadow-lg" style={getFontStyle('0.1s')}>
+          <p className="max-w-3xl text-xl md:text-3xl font-semibold text-white mb-8 animate-fade-in-up leading-relaxed drop-shadow-lg" style={getFontStyle('0.1s')}>
             {t('hero.ready')}
-          </h2>
+          </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
             <Link
               to="/join"
@@ -62,6 +72,9 @@ const Home = () => {
             >
               {t('hero.joinBtn')}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
+            <Link to="/donation" className="group inline-flex items-center gap-3 border-2 border-[#F4C430] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#F4C430] hover:text-[#111111] transition-all duration-300" style={getFontStyle()}>
+              {t('nav.donation')} <ArrowRight className="w-5 h-5" />
             </Link>
           </div>
         </div>
@@ -82,7 +95,7 @@ const Home = () => {
             <div className="flex-1 overflow-hidden fade-edges ticker-wrapper cursor-default">
               <div className="animate-ticker text-gray-800 font-medium text-sm md:text-base" style={getFontStyle()}>
                 <div className="flex items-center gap-8 pr-8">
-                  <span>✨ {t('hero.newsText', 'Welcome to Mahamana Malviya Mission Bihar. Join us in our upcoming events and social initiatives.')}</span>
+                  <span>✨ {t('hero.newsText', 'Welcome to Mahamana Malaviya Mission Bihar. Join us in our upcoming events and social initiatives.')}</span>
                   <span className="text-gray-300">•</span>
                   <span>📅 {t('home.upcomingEvent')}</span>
                   <span className="text-gray-300">•</span>
@@ -90,7 +103,7 @@ const Home = () => {
                   <span className="text-gray-300">•</span>
                 </div>
                 <div className="flex items-center gap-8 pr-8" aria-hidden="true">
-                  <span>✨ {t('hero.newsText', 'Welcome to Mahamana Malviya Mission Bihar. Join us in our upcoming events and social initiatives.')}</span>
+                  <span>✨ {t('hero.newsText', 'Welcome to Mahamana Malaviya Mission Bihar. Join us in our upcoming events and social initiatives.')}</span>
                   <span className="text-gray-300">•</span>
                   <span>📅 {t('home.upcomingEvent')}</span>
                   <span className="text-gray-300">•</span>
@@ -192,7 +205,7 @@ const Home = () => {
               </h2>
               
               <p className="text-gray-600 text-lg md:text-xl mb-8 leading-relaxed font-light" style={getFontStyle()}>
-                {t('homeAbout.description') || "We are dedicated to upholding the values and principles of Mahamana Malviya ji. Our mission is to foster education, social harmony, and sustainable development across Bihar, creating a future rooted in cultural pride and modern progress."}
+                {t('homeAbout.description') || "We are dedicated to upholding the values and principles of Mahamana Malaviya ji. Our mission is to foster education, social harmony, and sustainable development across Bihar, creating a future rooted in cultural pride and modern progress."}
               </p>
 
               {/* Feature Highlights */}
@@ -248,6 +261,23 @@ const Home = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-[#111111]" style={getFontStyle()}>{t('home.majorPrograms')}</h2>
+            <p className="mt-4 text-gray-600" style={getFontStyle()}>{t('home.majorProgramsIntro')}</p>
+          </div>
+          {majorEvents.length ? <div className="grid gap-6 md:grid-cols-3">
+            {majorEvents.map((event) => <article key={event.id} className="rounded-2xl border border-gray-200 bg-gray-50 p-7 shadow-sm">
+              <p className="text-sm font-bold text-[#a67c00]">{event.year}</p>
+              <h3 className="mt-2 text-xl font-bold text-[#111111]">{event.title}</h3>
+              <p className="mt-3 line-clamp-3 text-gray-600">{event.description}</p>
+              <Link to={`/events/${event.slug}`} className="mt-5 inline-flex items-center gap-2 font-semibold text-[#111111] hover:text-[#a67c00]">{t('ui.openEvent')} <ArrowRight className="w-4 h-4" /></Link>
+            </article>)}
+          </div> : <div className="mx-auto max-w-2xl rounded-2xl border border-[#F4C430]/40 bg-[#F4C430]/10 p-8 text-center text-gray-700" style={getFontStyle()}>{t('home.majorProgramsEmpty')}</div>}
         </div>
       </section>
 
@@ -314,7 +344,7 @@ const Home = () => {
 
           <blockquote className="text-lg md:text-2xl text-gray-700 italic mb-8 leading-relaxed border-l-4 border-[#F4C430] pl-5 md:pl-8 py-2 relative text-left" style={getFontStyle()}>
             <span className="absolute -top-3 -left-2 text-5xl text-[#F4C430]/20 font-serif">"</span>
-            {t('leadership.philosophy')}
+            {t('leadership.homeExcerpt')}
           </blockquote>
 
           <Link
@@ -322,7 +352,7 @@ const Home = () => {
             className="group inline-flex items-center justify-center gap-3 bg-[#111111] text-white px-8 py-4 rounded-full font-bold hover:bg-[#F4C430] hover:text-[#111111] transition-all duration-300 shadow-lg w-full sm:w-auto"
             style={getFontStyle()}
           >
-            {t('hero.learnMoreBtn')}
+            {t('leadership.readFull')}
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
@@ -406,3 +436,4 @@ const Home = () => {
 };
 
 export default Home;
+
