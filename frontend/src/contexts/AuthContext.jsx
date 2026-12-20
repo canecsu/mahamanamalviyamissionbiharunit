@@ -1,5 +1,9 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 
+const API_BASE_URL = process.env.NODE_ENV === 'production'
+  ? '/api'
+  : (process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+
 // Create Context
 const AuthContext = createContext(null);
 
@@ -10,10 +14,6 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(localStorage.getItem('access_token') || null);
   const [loading, setLoading] = useState(true);
-
-  const API_BASE_URL = process.env.NODE_ENV === 'production'
-    ? '/api'
-    : (process.env.REACT_APP_ADMIN_API_URL || 'http://localhost:8000').replace(/\/$/, '');
 
   // Check token validity on app load
   useEffect(() => {
