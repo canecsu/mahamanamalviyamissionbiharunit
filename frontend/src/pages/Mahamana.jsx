@@ -45,7 +45,7 @@ const Mahamana = () => {
                   <div className="relative rounded-[2rem] overflow-hidden shadow-xl border border-gray-100 bg-white">
                     <img 
                       src="/malviyaji.png" 
-                      alt="Pandit Madan Mohan Malaviya" 
+                      alt={t('mahamana.heading')} 
                       className="w-full h-auto object-cover transform group-hover:scale-105 group-hover:rotate-1 transition-all duration-700 grayscale-[20%] group-hover:grayscale-0"
                     />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#111111] via-[#111111]/80 to-transparent p-8 pt-20">
@@ -79,7 +79,7 @@ const Mahamana = () => {
               <div className="pb-8">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F4C430]/10 border border-[#F4C430]/20 text-[#B8860B] font-bold text-sm tracking-widest uppercase mb-6">
                   <Flame className="w-4 h-4" />
-                  Visionary Founder
+                  {t('mahamanaUi.founder')}
                 </div>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-[#111111] mb-8 leading-tight tracking-tight" style={getFont()}>
                   {t('mahamana.heading')}
@@ -90,9 +90,9 @@ const Mahamana = () => {
                 
                 {/* Premium Badges */}
                 <div className="flex flex-wrap gap-3">
-                  {['Educationist', 'Freedom Fighter', 'Journalist', 'Reformer', 'Karmayogi'].map((role) => (
-                    <span key={role} className="bg-white text-gray-700 px-5 py-2.5 rounded-full text-sm font-bold tracking-wider uppercase border border-gray-200 shadow-sm hover:border-[#F4C430] hover:text-[#111111] transition-all cursor-default">
-                      {role}
+                  {[0, 1, 2, 3, 4].map((index) => (
+                    <span key={index} className="bg-white text-gray-700 px-5 py-2.5 rounded-full text-sm font-bold tracking-wider uppercase border border-gray-200 shadow-sm hover:border-[#F4C430] hover:text-[#111111] transition-all cursor-default" style={getFont()}>
+                      {t(`mahamanaUi.roles.${index}`)}
                     </span>
                   ))}
                 </div>
@@ -112,9 +112,9 @@ const Mahamana = () => {
                 {/* Elegant Vertical Timeline */}
                 <div className="relative pl-8 md:pl-0 before:absolute before:inset-0 before:left-[1.35rem] md:before:left-[15px] before:w-0.5 before:bg-gradient-to-b before:from-gray-200 before:to-transparent space-y-12">
                   {[
-                    { title: 'Early Life', desc: t('mahamana.sections.life.early') },
-                    { title: 'Career Trajectory', desc: t('mahamana.sections.life.career') },
-                    { title: 'Political Leadership', desc: t('mahamana.sections.life.politics') }
+                    { title: t('mahamanaUi.timeline.0'), desc: t('mahamana.sections.life.early') },
+                    { title: t('mahamanaUi.timeline.1'), desc: t('mahamana.sections.life.career') },
+                    { title: t('mahamanaUi.timeline.2'), desc: t('mahamana.sections.life.politics') }
                   ].map((item, idx) => (
                     <div key={idx} className="relative group">
                       <div className="absolute -left-8 md:-left-[15px] w-4 h-4 bg-white border-4 border-gray-200 rounded-full mt-1.5 group-hover:border-[#F4C430] transition-colors duration-300 z-10 shadow-sm"></div>
@@ -174,11 +174,11 @@ const Mahamana = () => {
                   
                   <div className="space-y-10">
                     <div>
-                        <h5 className="text-[#F4C430] font-bold uppercase text-sm tracking-[0.2em] mb-3">The Dream</h5>
+                        <h5 className="text-[#F4C430] font-bold uppercase text-sm tracking-[0.2em] mb-3">{t('mahamanaUi.dream')}</h5>
                         <p className="text-gray-300 text-lg leading-relaxed">{t('mahamana.sections.bhu.dream')}</p>
                     </div>
                     <div className="pl-6 md:pl-8 border-l-2 border-white/10">
-                        <h5 className="text-[#F4C430] font-bold uppercase text-sm tracking-[0.2em] mb-3">The Great Beggar</h5>
+                        <h5 className="text-[#F4C430] font-bold uppercase text-sm tracking-[0.2em] mb-3">{t('mahamanaUi.fundraising')}</h5>
                         <p className="text-gray-300 text-lg leading-relaxed">{t('mahamana.sections.bhu.beggar')}</p>
                     </div>
                     <div className="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 shadow-inner">

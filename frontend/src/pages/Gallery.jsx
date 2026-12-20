@@ -10,7 +10,7 @@ const Gallery = () => {
   const currentLanguage = i18n.language;
   
   // Base API URL
-  const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+  const API_BASE_URL = process.env.REACT_APP_ADMIN_API_URL || 'https://mahamanamalviyamissionbiharunit.onrender.com';
 
   // State for Data
   const [albums, setAlbums] = useState([]);
@@ -113,7 +113,7 @@ const Gallery = () => {
         <div className="container mx-auto px-4 max-w-7xl relative z-10">
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-[#F4C430] font-bold tracking-widest uppercase mb-4 flex justify-center items-center gap-2 text-sm" style={getFont()}>
-              <Camera className="w-4 h-4" /> Visual Journey
+              <Camera className="w-4 h-4" /> {t('ui.galleryJourney')}
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#111111] mb-6 tracking-tight" style={getFont()}>
               {selectedAlbum ? selectedAlbum.title : t('gallery.heading', 'Event Gallery')}
@@ -121,7 +121,7 @@ const Gallery = () => {
             <div className="w-24 h-1.5 bg-[#F4C430] mx-auto rounded-full mb-8"></div>
             <p className="text-gray-600 text-lg leading-relaxed" style={getFont()}>
               {selectedAlbum 
-                ? `${selectedAlbum.year} • ${selectedAlbum.images.length} ${currentLanguage === 'hi' ? 'तस्वीरें' : 'Photos'}` 
+                ? `${selectedAlbum.year} • ${selectedAlbum.images.length} ${t('ui.photos')}` 
                 : t('gallery.subheading', 'Journey through our milestones. Select an event to view the memories we have created over the years.')}
             </p>
           </div>
@@ -142,14 +142,13 @@ const Gallery = () => {
           ) : error ? (
             <div className="flex flex-col items-center justify-center py-20 bg-red-50 rounded-3xl border border-red-100">
               <AlertCircle className="w-16 h-16 text-red-400 mb-4" />
-              <h3 className="text-xl font-bold text-gray-800 mb-2">Failed to load gallery</h3>
-              <p className="text-gray-500">{error}</p>
+              <h3 className="text-xl font-bold text-gray-800 mb-2">{t('ui.galleryLoadError')}</h3>
             </div>
           ) : albums.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 bg-gray-50 rounded-3xl border border-gray-100">
               <Images className="w-16 h-16 text-gray-300 mb-4" />
-              <h3 className="text-xl font-bold text-gray-800 mb-2">No Images Found</h3>
-              <p className="text-gray-500">Check back later for updates to our event gallery.</p>
+              <h3 className="text-xl font-bold text-gray-800 mb-2">{t('ui.noImages')}</h3>
+              <p className="text-gray-500">{t('ui.galleryEmpty')}</p>
             </div>
           ) : !selectedAlbum ? (
             
@@ -179,7 +178,7 @@ const Gallery = () => {
                       </h3>
                       <div className="flex items-center gap-2 text-gray-300 font-medium text-sm">
                         <Images className="w-4 h-4 text-[#F4C430]" />
-                        <span>{album.images.length} {currentLanguage === 'hi' ? 'तस्वीरें' : 'Photos'}</span>
+                        <span>{album.images.length} {t('ui.photos')}</span>
                       </div>
                     </div>
                   </div>
@@ -201,7 +200,7 @@ const Gallery = () => {
                   style={getFont()}
                 >
                   <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                  {currentLanguage === 'hi' ? 'सभी इवेंट्स पर वापस जाएं' : 'Back to All Events'}
+                  {t('ui.backToEvents')}
                 </button>
               </div>
 
@@ -255,7 +254,7 @@ const Gallery = () => {
               <button
                 className="w-12 h-12 bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-[#F4C430] hover:text-[#111111] border border-white/10 transition-all duration-300 group"
                 onClick={() => setLightboxIndex(null)}
-                aria-label="Close modal"
+                aria-label={t('ui.close')}
               >
                 <X className="w-6 h-6 group-hover:rotate-90 transition-transform duration-300" />
               </button>
@@ -265,6 +264,7 @@ const Gallery = () => {
             <button
               className="absolute left-4 sm:left-12 top-1/2 -translate-y-1/2 w-14 h-14 bg-black/50 backdrop-blur-md border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#F4C430] hover:text-[#111111] transition-all duration-300 z-[110] group hover:scale-110"
               onClick={handlePrev}
+              aria-label={t('ui.previous')}
             >
               <ChevronLeft className="w-8 h-8 group-hover:-translate-x-1 transition-transform" />
             </button>
@@ -283,6 +283,7 @@ const Gallery = () => {
             <button
               className="absolute right-4 sm:right-12 top-1/2 -translate-y-1/2 w-14 h-14 bg-black/50 backdrop-blur-md border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#F4C430] hover:text-[#111111] transition-all duration-300 z-[110] group hover:scale-110"
               onClick={handleNext}
+              aria-label={t('ui.next')}
             >
               <ChevronRight className="w-8 h-8 group-hover:translate-x-1 transition-transform" />
             </button>

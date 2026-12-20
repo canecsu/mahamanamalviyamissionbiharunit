@@ -1,7 +1,22 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Shield, Star, Users, Lightbulb } from 'lucide-react';
 
 const Team = () => {
+  const { t } = useTranslation();
+  const roleKeys = {
+    'IAS officer (1984)': 'ias',
+    'Patron, Bihar': 'patronBihar',
+    'MLC (JDU)': 'mlc',
+    Patron: 'patron',
+    'Director, IIT Patna': 'director',
+    President: 'president',
+    'General Secretary': 'generalSecretary',
+    Treasurer: 'treasurer',
+    'Vice President': 'vicePresident',
+    Secretary: 'secretary',
+    Advisor: 'advisor'
+  };
   // Added icons to your groups to make the section headers look premium
   const teamGroups = [
     {
@@ -80,14 +95,14 @@ const Team = () => {
         <div className="container mx-auto px-4 max-w-7xl relative z-10">
           <div className="text-center max-w-3xl mx-auto">
             <span className="text-[#F4C430] font-bold tracking-widest uppercase mb-4 block text-sm">
-              The People Behind The Mission
+              {t('teamPage.eyebrow')}
             </span>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#111111] mb-6 tracking-tight">
-              Our Dedicated Team
+              {t('teamPage.heading')}
             </h1>
             <div className="w-24 h-1.5 bg-[#F4C430] mx-auto rounded-full"></div>
             <p className="mt-8 text-gray-600 text-lg leading-relaxed max-w-2xl mx-auto">
-              Meet the visionary leaders, dedicated secretaries, and esteemed advisors who guide our organization towards its goals.
+              {t('teamPage.intro')}
             </p>
           </div>
         </div>
@@ -98,7 +113,7 @@ const Team = () => {
         <div className="container mx-auto px-4 max-w-[90rem]">
           <div className="flex flex-col gap-24">
             
-            {teamGroups.map((group) => (
+            {teamGroups.map((group, groupIndex) => (
               <div key={group.id} className="flex flex-col items-center">
                 
                 {/* Enhanced Group Headline */}
@@ -108,7 +123,7 @@ const Team = () => {
                       <group.icon className="w-8 h-8 text-[#F4C430]" />
                     </div>
                     <h2 className="text-3xl md:text-4xl font-extrabold text-[#111111] mb-4">
-                      {group.headline}
+                      {t(`teamPage.groups.${groupIndex}`)}
                     </h2>
                     <div className="w-16 h-1 bg-gray-200 rounded-full"></div>
                   </div>
@@ -129,7 +144,7 @@ const Team = () => {
                         <div className="absolute inset-0 bg-[#F4C430]/10 mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
                         <img 
                           src={member.image} 
-                          alt={member.name} 
+                          alt={t(`teamPage.names.${member.id}`)} 
                           className="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                           onError={(e) => { 
                             e.target.onerror = null; 
@@ -141,10 +156,10 @@ const Team = () => {
                       {/* Content */}
                       <div className="flex flex-col flex-grow justify-center w-full">
                         <h3 className="text-lg sm:text-xl font-extrabold text-[#111111] leading-tight group-hover:text-gray-900 transition-colors">
-                          {member.name}
+                          {t(`teamPage.names.${member.id}`)}
                         </h3>
                         <p className="text-[#111111] text-xs sm:text-sm uppercase tracking-widest mb-2 line-clamp-1">
-                          {member.designation}
+                          {t(`teamPage.roles.${roleKeys[member.designation]}`)}
                         </p>
                       </div>
                     </div>

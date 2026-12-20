@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { createItem, deleteItem, fetchCollection, updateItem } from "./api";
 
 const SCHEMA = {
@@ -20,6 +21,7 @@ const defaults = (keys) =>
   );
 
 export default function PagesManager({ type = "pages" }) {
+  const { t } = useTranslation();
   const fields = useMemo(() => SCHEMA[type] || [], [type]);
   const [rows, setRows] = useState([]);
   const [form, setForm] = useState(defaults(fields));
@@ -57,7 +59,7 @@ export default function PagesManager({ type = "pages" }) {
   const onSave = async (e) => {
     e.preventDefault();
     const payload = normalize(form);
-    if (!window.confirm(editing ? "Update this item?" : "Create this item?")) return;
+    if (!window.confirm(editing ? t('admin.updatePrompt') : t('admin.createPrompt'))) return;
     try {
       if (editing) await updateItem(type, editing, payload);
       else await createItem(type, payload);
@@ -83,13 +85,13 @@ export default function PagesManager({ type = "pages" }) {
 
   return (
     <div className="mm-manager space-y-4">
-      <h1 className="text-2xl font-bold capitalize">{type} Manager</h1>
+      <h1 className="text-2xl font-bold">{t(`admin.navigation.${type}`)} — {t('admin.manager')}</h1>
       {error && <div className="p-3 border border-red-300 bg-red-50 text-red-700 rounded">{error}</div>}
       <div className="grid lg:grid-cols-2 gap-4">
         <form className="bg-white border rounded-xl p-4 space-y-3" onSubmit={onSave}>
           {fields.map((key) => (
             <label key={key} className="block">
-              <span className="text-sm font-medium capitalize">{key.replaceAll("_", " ")}</span>
+              <span className="text-sm font-medium">{t(`admin.fields.${key}`)}</span>
               {key === "published" ? (
                 <input type="checkbox" checked={!!form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.checked })} className="ml-2" />
               ) : ["content", "description", "bio", "message", "gallery", "images", "video_links"].includes(key) ? (
@@ -106,25 +108,25 @@ export default function PagesManager({ type = "pages" }) {
             </label>
           ))}
           <div className="flex gap-2">
-            <button className="bg-black text-white px-4 py-2 rounded">{editing ? "Update" : "Create"}</button>
+            <button className="bg-black text-white px-4 py-2 rounded">{editing ? t('admin.update') : t('admin.create')}</button>
             {editing && (
               <button type="button" className="border px-4 py-2 rounded" onClick={() => { setEditing(null); setForm(defaults(fields)); }}>
-                Cancel
+                {t('admin.cancel')}
               </button>
             )}
           </div>
         </form>
 
         <div className="bg-white border rounded-xl p-4">
-          <input placeholder="Search..." value={search} onChange={(e) => setSearch(e.target.value)} className="mb-3 w-full border rounded p-2" />
-          {loading ? <p>Loading...</p> : filtered.length === 0 ? <p className="text-gray-500">No records found.</p> : (
+          <input placeholder={t('admin.search')} value={search} onChange={(e) => setSearch(e.target.value)} className="mb-3 w-full border rounded p-2" />
+          {loading ? <p>{t('ui.loading')}</p> : filtered.length === 0 ? <p className="text-gray-500">{t('admin.noRecords')}</p> : (
             <div className="space-y-2 max-h-[70vh] overflow-auto">
               {filtered.map((row) => (
                 <div key={row.id} className="border rounded p-3">
                   <pre className="text-xs whitespace-pre-wrap">{JSON.stringify(row, null, 2)}</pre>
                   <div className="flex gap-2 mt-2">
-                    <button className="border rounded px-2 py-1" onClick={() => startEdit(row)}>Edit</button>
-                    <button className="border rounded px-2 py-1 text-red-600" onClick={async () => { if (window.confirm("Delete this item?")) { await deleteItem(type, row.id); load(); } }}>Delete</button>
+                    <button className="border rounded px-2 py-1" onClick={() => startEdit(row)}>{t('admin.edit')}</button>
+                    <button className="border rounded px-2 py-1 text-red-600" onClick={async () => { if (window.confirm(t('admin.deletePrompt'))) { await deleteItem(type, row.id); load(); } }}>{t('admin.delete')}</button>
                   </div>
                 </div>
               ))}

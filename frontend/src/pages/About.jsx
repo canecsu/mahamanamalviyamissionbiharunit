@@ -35,7 +35,7 @@ const About = () => {
         <div className="container mx-auto px-4 lg:px-8 relative z-10">
           <div className="text-center max-w-4xl mx-auto mb-20">
             <span className="text-[#F4C430] font-bold tracking-widest uppercase mb-4 block text-sm" style={textStyle}>
-              {t('about.subheading', 'Who We Are')}
+              {t('ui.aboutSubheading')}
             </span>
             <h1 className="text-4xl md:text-6xl font-extrabold text-[#111111] tracking-tight mb-6" style={textStyle}>
               {t('about.heading', 'Introduction of the Organization')}
@@ -49,7 +49,7 @@ const About = () => {
               <div className="absolute inset-0 border-2 border-[#111111] rounded-2xl transform -translate-x-4 -translate-y-4 transition-transform duration-500 group-hover:-translate-x-2 group-hover:-translate-y-2 -z-20"></div>
               <img
                 src="/Madan-Mohan-Malaviya.jpg"
-                alt="About Us"
+                alt={t('nav.about')}
                 className="rounded-2xl shadow-xl w-full object-cover h-[450px] lg:h-[550px] grayscale-[10%] group-hover:grayscale-0 transition-all duration-500"
               />
             </div>
@@ -92,7 +92,7 @@ const About = () => {
               {t('objectives.heading', 'Objectives & Areas of Work')}
             </h2>
             <p className="text-gray-500 max-w-2xl mx-auto text-lg" style={textStyle}>
-              Committed to bringing meaningful change across key sectors of society through dedicated action and structured programs.
+              {t('ui.objectivesIntro')}
             </p>
           </div>
           

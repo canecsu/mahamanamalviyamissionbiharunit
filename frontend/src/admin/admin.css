@@ -12,6 +12,9 @@
   font-family: "Poppins", "Noto Sans Devanagari", sans-serif;
 }
 .mm-admin-root * { box-sizing: border-box; }
+html[lang="hi"] .mm-admin-root {
+  font-family: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+}
 .mm-admin-root a { text-decoration: none; }
 .mm-admin-root a:focus-visible, .mm-admin-root button:focus-visible {
   outline: 3px solid #e7b349;

@@ -135,7 +135,7 @@ const Footer = () => {
           </p>
           
           <p className="text-gray-400 text-sm text-center md:text-right" style={getFont()}>
-            Designed &amp; Managed by{' '}
+            {t('ui.designedBy')}{' '}
             <a href="https://sumirayandesign.com" target="_blank" rel="noopener noreferrer"
                className="font-semibold text-[#F4C430] hover:text-white transition-colors underline-offset-4 hover:underline">
               Sumirayan Design

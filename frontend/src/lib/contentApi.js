@@ -1,4 +1,4 @@
-const API_BASE = process.env.REACT_APP_ADMIN_API_URL || "https://mahamanamalviyamissionbiharunit.onrender.com/docs";
+const API_BASE = process.env.REACT_APP_ADMIN_API_URL || "https://mahamanamalviyamissionbiharunit.onrender.com";
 
 export async function getPublic(type) {
   const res = await fetch(`${API_BASE}/${type}`);

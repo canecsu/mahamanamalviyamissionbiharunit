@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext'; 
 import { Mail, Lock, User, AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 
 const AuthPage = () => {
+  const { t } = useTranslation();
   const [isLogin, setIsLogin] = useState(true);
   const { login, register } = useAuth();
   const navigate = useNavigate();
@@ -66,15 +68,15 @@ const AuthPage = () => {
           </div>
         </div>
         <h2 className="mt-6 text-center text-3xl font-extrabold text-[#111111]">
-          {isLogin ? 'Sign in to your account' : 'Create a new account'}
+          {isLogin ? t('ui.signInHeading') : t('ui.signUpHeading')}
         </h2>
         <p className="mt-2 text-center text-sm text-gray-600">
-          {isLogin ? "Don't have an account? " : "Already have an account? "}
+          {isLogin ? t('ui.noAccount') : t('ui.haveAccount')}{' '}
           <button 
             onClick={toggleMode}
             className="font-medium text-[#F4C430] hover:text-[#d4aa20] transition-colors"
           >
-            {isLogin ? 'Sign up' : 'Log in'}
+            {isLogin ? t('ui.signUp') : t('ui.logIn')}
           </button>
         </p>
       </div>
@@ -93,7 +95,7 @@ const AuthPage = () => {
             
             {!isLogin && (
               <div className="animate-fadeIn">
-                <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">{t('ui.fullName')}</label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <User className="h-5 w-5 text-gray-400" />
@@ -112,7 +114,7 @@ const AuthPage = () => {
             )}
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t('ui.emailAddress')}</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                   <Mail className="h-5 w-5 text-gray-400" />
@@ -130,7 +132,7 @@ const AuthPage = () => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <label className="block text-sm font-medium text-gray-700 mb-1">{t('ui.password')}</label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                   <Lock className="h-5 w-5 text-gray-400" />
@@ -155,10 +157,10 @@ const AuthPage = () => {
                 className="w-full flex justify-center items-center gap-2 py-3.5 px-4 border border-transparent rounded-xl shadow-md text-base font-bold text-white bg-[#111111] hover:bg-[#F4C430] hover:text-[#111111] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#111111] transition-all disabled:opacity-70 disabled:cursor-not-allowed group"
               >
                 {status.loading ? (
-                  <span className="animate-pulse">Processing...</span>
+                  <span className="animate-pulse">{t('ui.processing')}</span>
                 ) : (
                   <>
-                    {isLogin ? 'Sign In' : 'Create Account'}
+                    {isLogin ? t('ui.signIn') : t('ui.createAccount')}
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}
