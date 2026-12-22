@@ -247,7 +247,7 @@ const Header = () => {
 
         {/* --- MOBILE NAVIGATION OVERLAY --- */}
         <div 
-          className={`xl:hidden fixed inset-0 top-[68px] md:top-[88px] bg-[#111111]/98 backdrop-blur-xl border-t border-white/10 transition-all duration-300 ease-in-out ${
+          className={`xl:hidden fixed inset-0 top-[68px] md:top-[88px] bg-[#111111] border-t border-white/10 transition-all duration-300 ease-in-out ${
             mobileMenuOpen ? 'opacity-100 visible translate-x-0' : 'opacity-0 invisible translate-x-full'
           }`}
         >

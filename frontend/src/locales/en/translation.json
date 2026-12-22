@@ -404,6 +404,7 @@
     "login": "Login",
     "loginRegister": "Login / Register",
     "toggleMenu": "Toggle menu",
+    "language": "Language",
     "aboutSubheading": "Who We Are",
     "objectivesIntro": "Working across key areas of society through dedicated programs.",
     "joinEyebrow": "Join Our Mission",
@@ -518,4 +519,3 @@
     "tagline": "Education, Values, Nation Building"
   }
 }
-
