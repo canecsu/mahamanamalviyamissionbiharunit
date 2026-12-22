@@ -62,7 +62,7 @@ const Team = () => {
       gridClass: 'lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 max-w-7xl mx-auto', 
       members: [
         { id: 14, image: "/suman.jpeg", designation: "Secretary", name: "Suman Kumar Singh" },
-        { id: 15, image: "/images/team15.jpg", designation: "Secretary", name: "Rajneesh Upadhyay" },
+        { id: 15, image: "/members/rajneesh-upadhyay.jpg", designation: "Secretary", name: "Rajneesh Upadhyay" },
         { id: 16, image: "/members/amarendra-pandey.jpg", designation: "Secretary", name: "Amarendra Pandey" },
         { id: 17, image: "/ravi.jpeg", designation: "Secretary", name: "Rajeev Kumar" },
         { id: 18, image: "/tomer.jpeg", designation: "Secretary", name: "Shailendra Tomar" },
