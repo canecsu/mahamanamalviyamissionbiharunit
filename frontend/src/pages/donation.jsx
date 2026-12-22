@@ -27,7 +27,7 @@ export default function Donation() {
   ];
 
   return (
-    <section className="min-h-screen bg-gray-50 px-4 py-16 md:py-24">
+    <section className="min-h-screen bg-gray-50 px-4 py-10 md:py-24">
       <div className="mx-auto max-w-5xl rounded-3xl bg-white p-6 shadow-xl md:p-12">
         <h1 className="text-3xl font-extrabold text-[#111111] md:text-5xl">{t('donation.heading')}</h1>
         <p className="mt-5 text-lg leading-relaxed text-gray-600">{t('donation.intro')}</p>
@@ -46,7 +46,7 @@ export default function Donation() {
             <p className="mt-4 text-sm text-gray-500">{t('home.upiApps')}</p>
           </div>
           <div className="mx-auto w-full rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-            <img src="/qr.jpeg" alt={t('donation.qrAlt')} className="mx-auto h-64 w-64 object-contain" />
+            <img src="/qr.jpeg" alt={t('donation.qrAlt')} loading="lazy" decoding="async" className="mx-auto h-64 w-64 max-w-full object-contain" />
             <p className="mt-4 font-bold text-[#111111]">{t('donation.scanToDonate')}</p>
           </div>
         </div>
@@ -68,4 +68,3 @@ export default function Donation() {
     </section>
   );
 }
-

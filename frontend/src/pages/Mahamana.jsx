@@ -3,15 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { 
   BookOpen, 
   Landmark, 
-  Feather, 
   Gavel,   
   Mic2,    
   Award,   
   School,  
   Newspaper, 
   Flame,
-  Globe,
-  Quote
+  Globe
 } from 'lucide-react';
 
 const Mahamana = () => {
@@ -28,25 +26,28 @@ const Mahamana = () => {
       {/* Subtle Top Background Element */}
       <div className="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-white to-transparent pointer-events-none"></div>
 
-      <section className="py-24 relative z-10">
+      <section className="py-10 md:py-16 relative z-10">
         <div className="container mx-auto px-4 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
             
             {/* --- LEFT SIDE: Sticky Image & Quote --- */}
             <div className="lg:col-span-4">
-              <div className="sticky top-32 space-y-8">
+              <div className="lg:sticky lg:top-28">
                 
                 {/* Image Container with Layered Depth */}
                 <div className="relative group">
                   {/* Decorative backdrop */}
-                  <div className="absolute inset-0 bg-[#F4C430] rounded-[2rem] transform translate-x-4 translate-y-4 transition-transform duration-500 group-hover:translate-x-6 group-hover:translate-y-6 -z-10"></div>
+                  <div className="absolute inset-0 bg-[#F4C430] rounded-[2rem] translate-x-2 translate-y-2 md:translate-x-4 md:translate-y-4"></div>
                   
                   <div className="relative rounded-[2rem] overflow-hidden shadow-xl border border-gray-100 bg-white">
                     <img 
-                      src="/malviyaji.png" 
+                      src="/malviyaji-optimized.jpg" 
                       alt={t('mahamana.heading')} 
-                      className="w-full h-auto object-cover transform group-hover:scale-105 group-hover:rotate-1 transition-all duration-700 grayscale-[20%] group-hover:grayscale-0"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-auto object-contain"
                     />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#111111] via-[#111111]/80 to-transparent p-8 pt-20">
                       <p className="text-[#F4C430] font-bold text-center text-xl tracking-[0.2em]">
@@ -56,24 +57,11 @@ const Mahamana = () => {
                   </div>
                 </div>
 
-                {/* Refined Quote Box */}
-                <div className="bg-gradient-to-br from-[#111111] to-gray-900 p-8 rounded-[2rem] shadow-2xl relative overflow-hidden group">
-                  <div className="absolute -right-4 -top-4 opacity-10 transform group-hover:scale-110 transition-transform duration-500">
-                    <Quote className="w-32 h-32 text-[#F4C430]" />
-                  </div>
-                  <div className="relative z-10">
-                    <Feather className="text-[#F4C430] w-8 h-8 mb-6 drop-shadow-md" />
-                    <p className="text-gray-100 italic text-xl leading-relaxed font-light" style={getFont()}>
-                      "{t('mahamana.quote')}"
-                    </p>
-                  </div>
-                </div>
-
               </div>
             </div>
 
             {/* --- RIGHT SIDE: All Detailed Content (Scrollable) --- */}
-            <div className="lg:col-span-8 space-y-20 mt-8 lg:mt-0">
+            <div className="lg:col-span-8 space-y-12 md:space-y-20 mt-2 lg:mt-0">
               
               {/* HEADER SECTION */}
               <div className="pb-8">
@@ -81,10 +69,10 @@ const Mahamana = () => {
                   <Flame className="w-4 h-4" />
                   {t('mahamanaUi.founder')}
                 </div>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-[#111111] mb-8 leading-tight tracking-tight" style={getFont()}>
+                <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-[#111111] mb-6 md:mb-8 leading-tight tracking-tight" style={getFont()}>
                   {t('mahamana.heading')}
                 </h1>
-                <p className="text-gray-600 text-xl md:text-2xl leading-relaxed font-light mb-10" style={getFont()}>
+                <p className="text-gray-600 text-lg md:text-2xl leading-relaxed font-light mb-6 md:mb-10" style={getFont()}>
                   {t('mahamana.intro')}
                 </p>
                 
@@ -99,7 +87,7 @@ const Mahamana = () => {
               </div>
 
               {/* 1. LIFE SKETCH SECTION */}
-              <div className="bg-white p-10 md:p-12 rounded-[2.5rem] shadow-sm border border-gray-100" style={getFont()}>
+              <div className="bg-white p-6 md:p-12 rounded-[2.5rem] shadow-sm border border-gray-100" style={getFont()}>
                 <div className="flex items-center gap-4 mb-10">
                   <div className="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center border border-gray-100">
                     <BookOpen className="w-7 h-7 text-[#F4C430]" />
@@ -155,7 +143,7 @@ const Mahamana = () => {
               </div>
 
               {/* 3. BHU SECTION (Monumental Treatment) */}
-              <div className="bg-[#111111] text-white p-10 md:p-14 rounded-[3rem] relative overflow-hidden group shadow-2xl">
+              <div className="bg-[#111111] text-white p-6 md:p-14 rounded-[3rem] relative overflow-hidden group shadow-2xl">
                 {/* Glowing orb effect */}
                 <div className="absolute top-0 right-0 w-96 h-96 bg-[#F4C430] opacity-10 rounded-full blur-[100px] group-hover:opacity-20 transition-opacity duration-700"></div>
                 <div className="absolute -bottom-10 -right-10 opacity-5 group-hover:opacity-10 transition-opacity duration-700 transform group-hover:scale-110">
@@ -191,7 +179,7 @@ const Mahamana = () => {
               </div>
 
               {/* 4. NATION BUILDING */}
-              <div className="bg-white border border-gray-100 p-10 md:p-12 rounded-[2.5rem] shadow-sm" style={getFont()}>
+              <div className="bg-white border border-gray-100 p-6 md:p-12 rounded-[2.5rem] shadow-sm" style={getFont()}>
                 <div className="flex items-center gap-4 mb-10">
                   <div className="w-14 h-14 bg-[#F4C430]/10 rounded-2xl flex items-center justify-center">
                     <Award className="w-7 h-7 text-[#F4C430]" />

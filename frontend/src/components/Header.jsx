@@ -61,6 +61,7 @@ const Header = () => {
   };
 
   const navLinks = [
+    { path: '/', label: t('nav.home') },
     {
       label: t('nav.about'),
       dropdown: true,
@@ -95,13 +96,13 @@ const Header = () => {
             : 'bg-[#111111] py-3 md:py-4'
         }`}
       >
-        <div className="container mx-auto px-2">
+        <div className="container mx-auto px-4 md:px-2">
           <div className="flex items-center justify-between gap-1">
             
             {/* --- LEFT: Logo & Brand --- */}
             <Link to="/" className="flex items-center gap-2 group z-50 shrink-0" onClick={() => setMobileMenuOpen(false)}>
               <div className={`shrink-0 bg-gradient-to-br from-[#F4C430] to-[#ffd700] rounded-full flex items-center justify-center overflow-hidden shadow-lg border-2 border-[#111111] group-hover:scale-105 transition-transform duration-300 ${scrolled ? 'w-9 h-9 md:w-11 md:h-11' : 'w-11 h-11 md:w-14 md:h-14'}`}>
-                <img src="malviyamissionbiharlogo.png" alt="Logo" className="w-[85%] h-[85%] object-contain" />
+                <img src="/malviyamissionbiharlogo.png" alt="Logo" className="w-[85%] h-[85%] object-contain" />
               </div>
               <div className="hidden 2xl:block min-w-max">
                 <h1 
@@ -175,7 +176,7 @@ const Header = () => {
             <div className="flex items-center gap-1.5 md:gap-2 z-50 shrink-0">
               
               {/* Language Switcher */}
-              <div className="flex items-center p-0.5 bg-black/40 border border-white/10 rounded-full shadow-inner">
+              <div className="hidden xl:flex items-center p-0.5 bg-black/40 border border-white/10 rounded-full shadow-inner">
                 <button
                   onClick={() => changeLanguage('hi')}
                   className={`px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-300 whitespace-nowrap ${
@@ -250,7 +251,7 @@ const Header = () => {
             mobileMenuOpen ? 'opacity-100 visible translate-x-0' : 'opacity-0 invisible translate-x-full'
           }`}
         >
-          <div className="flex flex-col h-full p-6 pb-24 overflow-y-auto">
+          <div className="flex flex-col h-full p-4 sm:p-6 pb-24 overflow-y-auto overscroll-contain">
             <nav className="flex flex-col gap-2">
               {navLinks.map((link) => {
                 
@@ -312,6 +313,13 @@ const Header = () => {
             
             {/* Mobile Auth & CTA Section */}
             <div className="mt-8 pt-8 border-t border-white/10 space-y-4">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                <span className="text-sm font-semibold text-white" style={getFont()}>{t('ui.language', 'Language')}</span>
+                <div className="flex items-center rounded-full border border-white/10 bg-black/40 p-0.5">
+                  <button type="button" onClick={() => changeLanguage('hi')} className={`rounded-full px-3 py-1.5 text-sm font-bold ${currentLanguage === 'hi' ? 'bg-[#F4C430] text-[#111111]' : 'text-gray-300'}`} style={{ fontFamily: 'Noto Sans Devanagari, sans-serif' }}>हिं</button>
+                  <button type="button" onClick={() => changeLanguage('en')} className={`rounded-full px-3 py-1.5 text-sm font-bold ${currentLanguage === 'en' ? 'bg-[#F4C430] text-[#111111]' : 'text-gray-300'}`}>ENG</button>
+                </div>
+              </div>
               
               {/* Mobile Auth Profile */}
               {user ? (
@@ -370,4 +378,3 @@ const Header = () => {
 };
 
 export default Header;
-
