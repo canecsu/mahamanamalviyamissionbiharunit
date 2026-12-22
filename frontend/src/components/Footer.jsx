@@ -17,19 +17,19 @@ const Footer = () => {
       {/* Subtle Background Glow */}
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#F4C430]/5 rounded-full blur-[100px] pointer-events-none -translate-x-1/2 translate-y-1/2"></div>
       
-      <div className="container mx-auto px-4 lg:px-8 py-16 md:py-24 relative z-10">
+      <div className="container mx-auto px-4 lg:px-8 py-12 md:py-24 relative z-10">
         
         {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-8 mb-10 md:mb-16">
           
           {/* 1. Brand & About Section (Spans 5 columns on large screens) */}
           <div className="lg:col-span-5 pr-0 lg:pr-12">
-            <Link to="/" className="flex items-center gap-4 mb-8 group inline-flex">
+            <Link to="/" className="inline-flex max-w-full items-center gap-4 mb-6 md:mb-8 group">
               <div className="w-14 h-14 shrink-0 bg-gradient-to-br from-[#F4C430] to-[#ffd700] rounded-full flex items-center justify-center overflow-hidden shadow-lg border-2 border-[#111111] group-hover:scale-105 transition-transform duration-300">
                 <img src="/malviyamissionbiharlogo.png" alt="Logo" className="w-[85%] h-[85%] object-contain" />
               </div>
               <div>
-                <h3 className="text-2xl font-extrabold text-white tracking-tight group-hover:text-[#F4C430] transition-colors duration-300" style={getFont()}>
+                <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight group-hover:text-[#F4C430] transition-colors duration-300" style={getFont()}>
                   {t('header.title')}
                 </h3>
               </div>
