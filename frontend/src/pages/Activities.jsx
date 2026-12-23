@@ -23,8 +23,8 @@ const Activities = () => {
               <h2 className="text-xl font-semibold">{a.title}</h2>
               <p className="text-sm text-gray-500">{a.date || ""} {a.category ? `• ${a.category}` : ""}</p>
               <p className="mt-2">{a.description}</p>
-              {a.image_url && <img src={a.image_url} alt={a.title} className="mt-3 h-48 w-full object-cover rounded" />}
-              {!!a.gallery?.length && <div className="grid grid-cols-3 gap-2 mt-2">{a.gallery.map((img, idx) => <img key={idx} src={img} alt={`${a.title}-${idx}`} className="h-20 w-full object-cover rounded" />)}</div>}
+              {a.image_url && <img src={a.image_url} alt={a.title} loading="lazy" className="mt-3 aspect-[4/3] w-full rounded bg-gray-100 object-contain sm:aspect-auto sm:h-48 sm:object-cover" />}
+              {!!a.gallery?.length && <div className="grid grid-cols-3 gap-2 mt-2">{a.gallery.map((img, idx) => <img key={idx} src={img} alt={`${a.title}-${idx}`} loading="lazy" className="aspect-square w-full rounded bg-gray-100 object-contain sm:h-20 sm:object-cover" />)}</div>}
             </article>
           ))}
         </div> : <ContentState message={t('ui.noActivities')} error={error} />
@@ -34,4 +34,3 @@ const Activities = () => {
 };
 
 export default Activities;
-

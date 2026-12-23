@@ -45,6 +45,18 @@ const Header = () => {
     };
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onKeyDown = (event) => { if (event.key === 'Escape') setMobileMenuOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1280) setMobileMenuOpen(false); };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileMenuOpen]);
+
   const changeLanguage = (lang) => {
     i18n.changeLanguage(lang);
     localStorage.setItem('language', lang);
@@ -57,7 +69,7 @@ const Header = () => {
   });
 
   const toggleMobileDropdown = (label) => {
-    setActiveMobileDropdown(activeMobileDropdown === label ? null : label);
+    setActiveMobileDropdown((current) => current === label ? null : label);
   };
 
   const navLinks = [
@@ -90,14 +102,14 @@ const Header = () => {
   return (
     <>
       <header 
-        className={`fixed w-full top-0 left-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 h-[68px] md:h-[76px] xl:h-auto transition-all duration-300 ${
           scrolled 
-            ? 'bg-[#111111]/95 backdrop-blur-md shadow-2xl py-1.5 border-b border-white/5' 
-            : 'bg-[#111111] py-3 md:py-4'
+            ? 'bg-[#111111]/95 shadow-2xl xl:py-1.5 border-b border-white/5' 
+            : 'bg-[#111111] xl:py-4'
         }`}
       >
-        <div className="container mx-auto px-4 md:px-2">
-          <div className="flex items-center justify-between gap-1">
+        <div className="container mx-auto h-full px-4 xl:h-auto xl:px-2">
+          <div className="flex h-full items-center justify-between gap-1 xl:h-auto">
             
             {/* --- LEFT: Logo & Brand --- */}
             <Link to="/" className="flex items-center gap-2 group z-50 shrink-0" onClick={() => setMobileMenuOpen(false)}>
@@ -235,9 +247,12 @@ const Header = () => {
 
               {/* Mobile Hamburger Toggle */}
               <button
-                className="xl:hidden text-[#F4C430] p-1.5 hover:bg-white/10 rounded-full transition-colors shrink-0"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                type="button"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[#F4C430] transition-colors hover:bg-white/10 xl:hidden"
+                onClick={() => setMobileMenuOpen((open) => !open)}
                 aria-label={t('ui.toggleMenu')}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -245,10 +260,14 @@ const Header = () => {
           </div>
         </div>
 
+      </header>
+
         {/* --- MOBILE NAVIGATION OVERLAY --- */}
         <div 
-          className={`xl:hidden fixed inset-0 top-[68px] md:top-[88px] bg-[#111111] border-t border-white/10 transition-all duration-300 ease-in-out ${
-            mobileMenuOpen ? 'opacity-100 visible translate-x-0' : 'opacity-0 invisible translate-x-full'
+          id="mobile-navigation"
+          aria-hidden={!mobileMenuOpen}
+          className={`fixed inset-x-0 bottom-0 top-[68px] z-40 border-t border-white/10 bg-[#111111] transition-all duration-300 ease-in-out md:top-[76px] xl:hidden ${
+            mobileMenuOpen ? 'opacity-100 visible translate-x-0 pointer-events-auto' : 'opacity-0 invisible translate-x-full pointer-events-none'
           }`}
         >
           <div className="flex flex-col h-full p-4 sm:p-6 pb-24 overflow-y-auto overscroll-contain">
@@ -261,8 +280,10 @@ const Header = () => {
                   return (
                     <div key={link.label} className="flex flex-col gap-1">
                       <button
+                        type="button"
                         className="flex items-center justify-between p-4 rounded-xl font-bold text-lg transition-all text-white border border-white/5 hover:bg-white/10"
                         onClick={() => toggleMobileDropdown(link.label)}
+                        aria-expanded={isExpanded}
                         style={getFont()}
                       >
                         {link.label}
@@ -369,10 +390,8 @@ const Header = () => {
             </div>
           </div>
         </div>
-      </header>
-
       {/* --- INVISIBLE SPACER --- */}
-      <div className="h-[68px] md:h-[88px] w-full shrink-0"></div>
+      <div className="h-[68px] w-full shrink-0 md:h-[76px] xl:h-[88px]"></div>
     </>
   );
 };

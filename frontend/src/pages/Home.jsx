@@ -47,25 +47,25 @@ const Home = () => {
       `}</style>
 
       {/* Hero Section */}
-      <section className="relative min-h-[calc(100svh-68px)] md:min-h-[calc(100svh-88px)] flex items-center justify-center overflow-hidden py-12 sm:py-16">
-        <div className="absolute inset-0 z-0">
+      <section className="relative flex flex-col overflow-hidden bg-[#111111] md:min-h-[calc(100svh-76px)] md:flex-row md:items-center md:justify-center md:bg-transparent md:py-16 xl:min-h-[calc(100svh-88px)]">
+        <div className="relative z-0 aspect-[2/1] w-full bg-[#111111] md:absolute md:inset-0 md:aspect-auto">
           <img
             src="/bhu-gate-hero.jpg"
             alt={t('header.title')}
             loading="eager"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover object-center"
+            className="h-full w-full object-contain object-center md:object-cover"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.73)_0%,rgba(0,0,0,0.42)_52%,rgba(0,0,0,0.18)_100%)]"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/55"></div>
+          <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.73)_0%,rgba(0,0,0,0.42)_52%,rgba(0,0,0,0.18)_100%)] md:block"></div>
+          <div className="absolute inset-0 hidden bg-gradient-to-b from-black/10 via-transparent to-black/55 md:block"></div>
         </div>
         
-        <div className="container mx-auto px-4 z-10 text-center flex flex-col items-center">
-          <h2 className="max-w-5xl text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-4 sm:mb-6 animate-fade-in-up leading-tight drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]" style={getFontStyle('0.1s')}>
+        <div className="container z-10 mx-auto flex flex-col items-center px-5 py-8 text-center md:px-4 md:py-0">
+          <h2 className="mb-4 max-w-5xl text-2xl font-extrabold leading-tight text-white drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] sm:mb-6 sm:text-3xl md:text-6xl lg:text-7xl animate-fade-in-up" style={getFontStyle('0.1s')}>
             {t('hero.welcome')}
           </h2>
-          <p className="max-w-3xl text-base sm:text-xl md:text-2xl lg:text-3xl font-semibold text-white mb-6 sm:mb-8 animate-fade-in-up leading-relaxed drop-shadow-[0_2px_9px_rgba(0,0,0,0.95)]" style={getFontStyle('0.1s')}>
+          <p className="mb-6 max-w-3xl text-sm font-semibold leading-relaxed text-white drop-shadow-[0_2px_9px_rgba(0,0,0,0.95)] sm:mb-8 sm:text-lg md:text-2xl lg:text-3xl animate-fade-in-up" style={getFontStyle('0.1s')}>
             {t('hero.ready')}
           </p>
           <div className="flex w-full flex-col sm:w-auto sm:flex-row gap-3 sm:gap-6 justify-center items-center animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
@@ -179,13 +179,13 @@ const Home = () => {
             <div className="relative group mx-auto lg:mx-0 w-full max-w-md lg:max-w-none">
               <div className="absolute -inset-4 bg-gradient-to-tr from-[#F4C430] to-yellow-100 rounded-[2.5rem] transform -rotate-3 group-hover:rotate-0 transition-transform duration-500 opacity-60"></div>
               
-              <div className="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white z-10 aspect-[4/4] lg:aspect-[4/3] bg-gray-100">
+              <div className="relative z-10 aspect-[4/3] overflow-hidden rounded-[2rem] border-4 border-white bg-gray-100 shadow-2xl">
                 <img
                   src="/lanka_e8105f8365.jpg"
                   alt={t('nav.about')}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                  className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105 lg:object-cover"
                 />
                 <div className="absolute inset-0 bg-[#111111]/20 group-hover:bg-transparent transition-colors duration-500"></div>
               </div>
@@ -386,13 +386,13 @@ const Home = () => {
                 <p className="text-gray-300 text-lg mb-8 leading-relaxed" style={getFontStyle()}>
                   {t('donation.description') || 'Your generous contributions help us sustain our programs and reach more people in need. Scan the QR code to make a secure donation.'}
                 </p>
-                <div className="inline-flex items-center gap-4 bg-white/10 backdrop-blur-md px-6 py-4 rounded-xl border border-white/20">
+                <div className="inline-flex w-full max-w-full min-w-0 items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-4 backdrop-blur-md sm:w-auto sm:gap-4 sm:px-6">
                   <div className="p-3 bg-[#F4C430] rounded-lg">
                     <QrCode className="w-6 h-6 text-[#111111]" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs text-gray-300 uppercase tracking-wider mb-1" style={getFontStyle()}>{t('home.officialUpi')}</p>
-                    <p className="font-mono font-bold text-white text-lg tracking-wide">
+                    <p className="break-all font-mono text-sm font-bold tracking-wide text-white sm:text-lg">
                       7209329329m@pnb
                     </p>
                   </div>

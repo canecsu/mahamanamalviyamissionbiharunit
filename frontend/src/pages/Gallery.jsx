@@ -49,7 +49,7 @@ export default function Gallery() {
       : error ? <div className="mx-auto max-w-xl rounded-2xl border border-red-100 bg-white p-10 text-center shadow-sm"><AlertCircle className="mx-auto h-10 w-10 text-red-500" /><h2 className="mt-4 text-xl font-bold">{t('ui.galleryLoadError')}</h2><p className="mt-2 text-gray-600">{t('ui.galleryRetryMessage')}</p><button onClick={load} className="mt-5 rounded-full bg-[#F4C430] px-6 py-2 font-bold">{t('ui.retry')}</button></div>
       : images.length === 0 ? <div className="mx-auto max-w-xl rounded-2xl border border-gray-200 bg-white p-10 text-center shadow-sm"><Images className="mx-auto h-12 w-12 text-[#F4C430]" /><h2 className="mt-4 text-xl font-bold">{t('ui.noImages')}</h2><p className="mt-2 text-gray-600">{t('ui.galleryEmpty')}</p></div>
       : <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{images.map((item, index) => <button key={item.id ?? item.url} onClick={() => setSelected(index)} className="overflow-hidden rounded-2xl border border-gray-200 bg-white text-left shadow-sm transition-shadow hover:shadow-xl">
-          <img src={item.url} alt={item.alt || item.caption || t('gallery.heading')} className="h-64 w-full object-contain" />
+          <img src={item.url} alt={item.alt || item.caption || t('gallery.heading')} loading="lazy" className="aspect-[4/3] w-full bg-gray-100 object-contain sm:aspect-auto sm:h-64" />
           {item.caption && <p className="border-t border-gray-100 p-4 font-semibold">{item.caption}</p>}
         </button>)}</div>}
     </section>
@@ -61,4 +61,3 @@ export default function Gallery() {
     </div>}
   </div>;
 }
-

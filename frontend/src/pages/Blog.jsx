@@ -29,7 +29,7 @@ export default function Blog() {
       <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">{items.map((blog) => {
         const identifier = String(blog.slug || blog.id).trim();
         return <Link key={blog.id} to={`/blog/${encodeURIComponent(identifier)}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#F4C430] hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b27c00]">
-          {blog.image_url && <div className="aspect-[16/10] overflow-hidden bg-gray-100"><img src={blog.image_url} alt={blog.title} loading="lazy" onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>}
+          {blog.image_url && <div className="aspect-[16/10] overflow-hidden bg-gray-100"><img src={blog.image_url} alt={blog.title} loading="lazy" onError={(e) => { e.currentTarget.parentElement.style.display = "none"; }} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105 sm:object-cover" /></div>}
           <div className="flex flex-1 flex-col p-6">
             {(blog.date || blog.author) && <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-gray-500">
               {blog.date && <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} />{formatDate(blog.date)}</span>}
