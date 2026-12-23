@@ -20,6 +20,10 @@ const defaults = (keys) =>
     keys.map((k) => [k, ["published"].includes(k) ? false : ["price", "stock", "order", "year", "event_year", "event_id", "amount"].includes(k) ? "0" : ""]),
   );
 
+const cleanBlogSlug = (value) => String(value ?? "").toLowerCase().trim()
+  .replace(/[\s_]+/g, "-").replace(/[^\p{L}\p{N}-]+/gu, "")
+  .replace(/-+/g, "-").replace(/^-|-$/g, "");
+
 export default function PagesManager({ type = "pages" }) {
   const { t } = useTranslation();
   const fields = useMemo(() => SCHEMA[type] || [], [type]);
@@ -50,6 +54,10 @@ export default function PagesManager({ type = "pages" }) {
 
   const normalize = (payload) => {
     const out = { ...payload };
+    if (type === "blogs") {
+      out.slug = cleanBlogSlug(out.slug) || cleanBlogSlug(out.title) || `blog-${Date.now()}`;
+      out.status = out.published ? "published" : "draft";
+    }
     ["price", "amount"].forEach((k) => out[k] !== undefined && (out[k] = Number(out[k] || 0)));
     ["stock", "order", "year", "event_year", "event_id"].forEach((k) => out[k] !== undefined && (out[k] = out[k] === "" ? null : Number(out[k])));
     ["gallery", "images", "video_links"].forEach((k) => out[k] !== undefined && (out[k] = String(out[k]).split("\n").map((v) => v.trim()).filter(Boolean)));
@@ -93,14 +101,19 @@ export default function PagesManager({ type = "pages" }) {
             <label key={key} className="block">
               <span className="text-sm font-medium">{t(`admin.fields.${key}`)}</span>
               {key === "published" ? (
-                <input type="checkbox" checked={!!form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.checked })} className="ml-2" />
+                <input type="checkbox" checked={!!form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.checked, ...(type === "blogs" ? { status: e.target.checked ? "published" : "draft" } : {}) })} className="ml-2" />
+              ) : type === "blogs" && key === "status" ? (
+                <select value={form.published ? "published" : "draft"} onChange={(e) => setForm({ ...form, published: e.target.value === "published", status: e.target.value })} className="mt-1 w-full border rounded p-2">
+                  <option value="draft">{t('admin.blogDraft')}</option>
+                  <option value="published">{t('admin.blogPublished')}</option>
+                </select>
               ) : ["content", "description", "bio", "message", "gallery", "images", "video_links"].includes(key) ? (
                 <textarea value={form[key] ?? ""} onChange={(e) => setForm({ ...form, [key]: e.target.value })} className="mt-1 w-full border rounded p-2 min-h-24" />
               ) : (
                 <input
                   value={form[key] ?? ""}
                   type={["price", "stock", "order", "year", "event_year", "event_id", "amount"].includes(key) ? "number" : key === "date" ? "date" : "text"}
-                  onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+                  onChange={(e) => setForm({ ...form, [key]: type === "blogs" && key === "slug" ? e.target.value.toLowerCase().trimStart().replace(/[\s_]+/g, "-") : e.target.value })}
                   className="mt-1 w-full border rounded p-2"
                   required={["title", "name", "product_name", "donor_name"].includes(key)}
                 />

@@ -385,8 +385,23 @@ def get_page_by_slug(slug: str):
 
 @app.get("/blogs/slug/{slug}")
 def get_blog_by_slug(slug: str):
-    res = supabase.table("blogs").select("*").eq("slug", slug).eq("published", True).execute()
-    return handle_db_response(res, single=True)
+    clean_slug = slug.strip()
+    if not clean_slug:
+        raise HTTPException(status_code=404, detail="Blog not found")
+    # Published is the public visibility flag. Older records may have an empty
+    # status or whitespace accidentally saved around the URL name.
+    res = supabase.table("blogs").select("*").eq("slug", clean_slug).eq("published", True).execute()
+    if res.data:
+        return res.data[0]
+    if clean_slug.isdecimal():
+        by_id = supabase.table("blogs").select("*").eq("id", int(clean_slug)).eq("published", True).execute()
+        if by_id.data:
+            return by_id.data[0]
+    published = supabase.table("blogs").select("*").eq("published", True).execute()
+    for post in published.data or []:
+        if str(post.get("slug") or "").strip() == clean_slug:
+            return post
+    raise HTTPException(status_code=404, detail="Blog not found")
 
 @app.get("/events/year/{year}")
 def get_events_by_year(year: int):
