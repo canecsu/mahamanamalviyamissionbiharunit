@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { Volume2, VolumeX } from "lucide-react";
@@ -16,9 +16,16 @@ export default function InaugurationReveal() {
   });
   const [opening, setOpening] = useState(false);
   const [musicEnabled, setMusicEnabled] = useState(true);
-  const [showMusic, setShowMusic] = useState(false);
+  const [showMusic, setShowMusic] = useState(opened);
   const onHome = location.pathname === "/";
   const curtainVisible = onHome && !opened;
+
+  useEffect(() => {
+    if (opened && audioRef.current) audioRef.current.play().catch(() => setMusicEnabled(false));
+    // Only attempt automatic playback on the first render after a refresh.
+    // Browsers may require another user gesture; the visible button then starts it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const unveil = () => {
     if (opening) return;
@@ -46,7 +53,7 @@ export default function InaugurationReveal() {
       <div className="inauguration__curtain inauguration__curtain--left" />
       <div className="inauguration__curtain inauguration__curtain--right" />
       <div className="inauguration__ornament" aria-hidden="true">✦</div>
-      <button className="inauguration__plaque" type="button" onClick={unveil} disabled={opening}>
+      <button className="inauguration__plaque" type="button" onClick={(event) => { event.stopPropagation(); unveil(); }} disabled={opening}>
         <span className="inauguration__eyebrow">{t("ui.inaugurationDate")}</span>
         <strong>{t("ui.inaugurationTitle")}</strong>
         <span className="inauguration__action">{t("ui.inaugurationAction")}</span>
