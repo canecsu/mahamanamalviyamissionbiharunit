@@ -9,8 +9,11 @@ export async function getPublic(type) {
 }
 
 export async function getBlog(slug) {
-  const res = await fetch(`${API_BASE}/blogs/slug/${slug}`);
-  if (!res.ok) throw new Error("Blog not found");
+  let cleanSlug;
+  try { cleanSlug = decodeURIComponent(String(slug ?? "")).trim(); }
+  catch { cleanSlug = String(slug ?? "").trim(); }
+  if (!cleanSlug) throw new Error("Blog not found");
+  const res = await fetch(`${API_BASE}/blogs/slug/${encodeURIComponent(cleanSlug)}`);
+  if (!res.ok) throw new Error(res.status === 404 ? "Blog not found" : "Failed to load blog");
   return res.json();
 }
-

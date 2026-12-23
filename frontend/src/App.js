@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import InaugurationReveal from "./components/InaugurationReveal";
 
 // Auth Context
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
@@ -72,6 +73,7 @@ function Shell() {
 
   return (
     <>
+      <InaugurationReveal />
       {/* Hide standard Header on Admin routes */}
       {!admin && <Header />}
       
