@@ -266,7 +266,7 @@ const Header = () => {
         <div 
           id="mobile-navigation"
           aria-hidden={!mobileMenuOpen}
-          className={`fixed inset-x-0 bottom-0 top-[68px] z-40 border-t border-white/10 bg-[#111111] transition-all duration-300 ease-in-out md:top-[76px] xl:hidden ${
+          className={`fixed inset-x-0 bottom-0 top-[68px] z-[45] border-t border-white/10 bg-[#111111] transition-all duration-300 ease-in-out md:top-[76px] xl:hidden ${
             mobileMenuOpen ? 'opacity-100 visible translate-x-0 pointer-events-auto' : 'opacity-0 invisible translate-x-full pointer-events-none'
           }`}
         >
