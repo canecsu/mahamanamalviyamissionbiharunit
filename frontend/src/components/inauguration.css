@@ -9,6 +9,8 @@
 .inauguration__plaque strong{font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.35}
 .inauguration__eyebrow{color:#ffe18a;font-weight:700;letter-spacing:.08em}
 .inauguration__action{display:inline-block;margin-top:.35rem;border-radius:999px;background:#f4c430;padding:.7rem 1.6rem;color:#210c04;font-weight:700}
+.inauguration__credit-intro,.inauguration__action b{white-space:nowrap}
+.inauguration__action b{font-weight:900}
 .inauguration__plaque:hover .inauguration__action{background:#ffe376}
 .inauguration--open .inauguration__curtain--left{transform:translateX(-102%)}
 .inauguration--open .inauguration__curtain--right{transform:translateX(102%)}

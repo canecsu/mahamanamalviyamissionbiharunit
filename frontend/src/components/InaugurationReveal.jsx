@@ -53,10 +53,10 @@ export default function InaugurationReveal() {
       <div className="inauguration__curtain inauguration__curtain--left" />
       <div className="inauguration__curtain inauguration__curtain--right" />
       <div className="inauguration__ornament" aria-hidden="true">✦</div>
-      <button className="inauguration__plaque" type="button" onClick={(event) => { event.stopPropagation(); unveil(); }} disabled={opening}>
+      <button className="inauguration__plaque" type="button" aria-label={t("ui.inaugurationAction")} onClick={(event) => { event.stopPropagation(); unveil(); }} disabled={opening}>
         <span className="inauguration__eyebrow">{t("ui.inaugurationDate")}</span>
         <strong>{t("ui.inaugurationTitle")}</strong>
-        <span className="inauguration__action">{t("ui.inaugurationAction")}</span>
+        <span className="inauguration__action"><span className="inauguration__credit-intro">Design and Develop by</span> <b>Sumirayan Design</b></span>
       </button>
       {opening && <div className="inauguration__celebration" aria-hidden="true">
         {Array.from({ length: 48 }, (_, i) => <i key={i} style={{ "--i": i, "--angle": `${i * 137.5}deg`, "--distance": `${90 + (i % 7) * 35}px`, "--delay": `${(i % 6) * 0.08}s` }} />)}
