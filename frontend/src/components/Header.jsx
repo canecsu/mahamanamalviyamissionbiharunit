@@ -44,12 +44,15 @@ const Header = () => {
     document.body.classList.toggle('mobile-menu-open', mobileMenuOpen);
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = ''; 
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
     return () => {
       document.body.classList.remove('mobile-menu-open');
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [mobileMenuOpen]);
 
@@ -112,7 +115,7 @@ const Header = () => {
       <header 
         className={`fixed inset-x-0 top-0 z-50 h-[68px] md:h-[76px] xl:h-auto transition-all duration-300 ${
           scrolled 
-            ? 'bg-[#111111]/95 shadow-2xl xl:py-1.5 border-b border-white/5' 
+            ? 'bg-[#111111] shadow-2xl xl:py-1.5 border-b border-white/5' 
             : 'bg-[#111111] xl:py-4'
         }`}
       >
