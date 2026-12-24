@@ -34,7 +34,7 @@ export default function BlogDetail() {
   };
   return <section className="bg-[#fffdf8] px-4 py-10 md:py-14"><div className="mx-auto max-w-5xl">
     <Link to="/blog" className="mb-8 inline-flex items-center gap-2 rounded-lg border border-[#F4C430] px-4 py-2 font-semibold text-[#5b4200] transition hover:bg-[#fff1bc]"><ArrowLeft size={18} />{t("ui.backToBlogs")}</Link>
-    {blog.image_url && !imageBroken && <div className="mb-9 aspect-[16/9] overflow-hidden rounded-2xl bg-gray-100 shadow-sm"><img src={blog.image_url} alt={blog.title} onError={() => setImageBroken(true)} className="h-full w-full object-cover" /></div>}
+    {blog.image_url && !imageBroken && <div className="mb-9 aspect-[16/9] overflow-hidden rounded-2xl bg-gray-100 shadow-sm"><img src={blog.image_url} alt={blog.title} onError={() => setImageBroken(true)} className="h-full w-full object-contain md:object-cover" /></div>}
     <div className="mx-auto max-w-3xl">
       <h1 className="mb-5 text-3xl font-bold leading-tight text-[#171717] md:text-5xl">{blog.title}</h1>
       <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#F4C430]/70 pb-6 text-sm text-gray-600">

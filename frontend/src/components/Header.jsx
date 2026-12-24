@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, X, ChevronRight, ChevronDown, User, LogOut, ShieldAlert } from 'lucide-react';
@@ -16,6 +16,12 @@ const Header = () => {
   const [activeMobileDropdown, setActiveMobileDropdown] = useState(null);
   const [activeDesktopDropdown, setActiveDesktopDropdown] = useState(null);
   const [profileOpen, setProfileOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+
+  const closeMobileMenu = useCallback(() => {
+    menuButtonRef.current?.focus();
+    setMobileMenuOpen(false);
+  }, []);
 
   useEffect(() => {
     setActiveDesktopDropdown(null);
@@ -35,20 +41,37 @@ const Header = () => {
 
   // Safely lock body scroll when mobile menu is open
   useEffect(() => {
+    document.body.classList.toggle('mobile-menu-open', mobileMenuOpen);
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
     } else {
-      document.body.style.overflow = ''; 
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
     return () => {
+      document.body.classList.remove('mobile-menu-open');
       document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onKeyDown = (event) => { if (event.key === 'Escape') closeMobileMenu(); };
+    const onResize = () => { if (window.innerWidth >= 1280) setMobileMenuOpen(false); };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileMenuOpen, closeMobileMenu]);
 
   const changeLanguage = (lang) => {
     i18n.changeLanguage(lang);
     localStorage.setItem('language', lang);
-    if (mobileMenuOpen) setMobileMenuOpen(false);
+    if (mobileMenuOpen) closeMobileMenu();
   };
 
   const currentLanguage = i18n.language || 'en';
@@ -57,7 +80,7 @@ const Header = () => {
   });
 
   const toggleMobileDropdown = (label) => {
-    setActiveMobileDropdown(activeMobileDropdown === label ? null : label);
+    setActiveMobileDropdown((current) => current === label ? null : label);
   };
 
   const navLinks = [
@@ -90,14 +113,14 @@ const Header = () => {
   return (
     <>
       <header 
-        className={`fixed w-full top-0 left-0 z-50 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 h-[68px] md:h-[76px] xl:h-auto transition-all duration-300 ${
           scrolled 
-            ? 'bg-[#111111]/95 backdrop-blur-md shadow-2xl py-1.5 border-b border-white/5' 
-            : 'bg-[#111111] py-3 md:py-4'
+            ? 'bg-[#111111] shadow-2xl xl:py-1.5 border-b border-white/5' 
+            : 'bg-[#111111] xl:py-4'
         }`}
       >
-        <div className="container mx-auto px-4 md:px-2">
-          <div className="flex items-center justify-between gap-1">
+        <div className="container mx-auto h-full px-4 xl:h-auto xl:px-2">
+          <div className="flex h-full items-center justify-between gap-1 xl:h-auto">
             
             {/* --- LEFT: Logo & Brand --- */}
             <Link to="/" className="flex items-center gap-2 group z-50 shrink-0" onClick={() => setMobileMenuOpen(false)}>
@@ -235,9 +258,13 @@ const Header = () => {
 
               {/* Mobile Hamburger Toggle */}
               <button
-                className="xl:hidden text-[#F4C430] p-1.5 hover:bg-white/10 rounded-full transition-colors shrink-0"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                ref={menuButtonRef}
+                type="button"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-[#F4C430] transition-colors hover:bg-white/10 xl:hidden"
+                onClick={() => setMobileMenuOpen((open) => !open)}
                 aria-label={t('ui.toggleMenu')}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -245,10 +272,14 @@ const Header = () => {
           </div>
         </div>
 
+      </header>
+
         {/* --- MOBILE NAVIGATION OVERLAY --- */}
         <div 
-          className={`xl:hidden fixed inset-0 top-[68px] md:top-[88px] bg-[#111111] border-t border-white/10 transition-all duration-300 ease-in-out ${
-            mobileMenuOpen ? 'opacity-100 visible translate-x-0' : 'opacity-0 invisible translate-x-full'
+          id="mobile-navigation"
+          aria-hidden={!mobileMenuOpen}
+          className={`fixed inset-x-0 bottom-0 top-[68px] z-[45] border-t border-white/10 bg-[#111111] transition-all duration-300 ease-in-out md:top-[76px] xl:hidden ${
+            mobileMenuOpen ? 'opacity-100 visible translate-x-0 pointer-events-auto' : 'opacity-0 invisible translate-x-full pointer-events-none'
           }`}
         >
           <div className="flex flex-col h-full p-4 sm:p-6 pb-24 overflow-y-auto overscroll-contain">
@@ -261,8 +292,10 @@ const Header = () => {
                   return (
                     <div key={link.label} className="flex flex-col gap-1">
                       <button
+                        type="button"
                         className="flex items-center justify-between p-4 rounded-xl font-bold text-lg transition-all text-white border border-white/5 hover:bg-white/10"
                         onClick={() => toggleMobileDropdown(link.label)}
+                        aria-expanded={isExpanded}
                         style={getFont()}
                       >
                         {link.label}
@@ -280,7 +313,7 @@ const Header = () => {
                                 className={`p-2 rounded-lg font-semibold text-base transition-all ${
                                   isSubActive ? 'text-[#F4C430]' : 'text-gray-400 hover:text-white hover:translate-x-1'
                                 }`}
-                                onClick={() => setMobileMenuOpen(false)}
+                                onClick={closeMobileMenu}
                               >
                                 {subItem.label}
                               </Link>
@@ -302,7 +335,7 @@ const Header = () => {
                       isActive ? 'bg-[#F4C430] text-[#111111]' : 'text-white border border-white/5 hover:bg-white/10'
                     }`}
                     style={getFont()}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={closeMobileMenu}
                   >
                     {link.label}
                     {isActive && <ChevronRight className="w-5 h-5" />}
@@ -335,13 +368,13 @@ const Header = () => {
                       </div>
                     </div>
                     {user.role === 'admin' && (
-                      <Link to="/admin" onClick={() => setMobileMenuOpen(false)} className="text-[#F4C430] text-xs font-bold uppercase tracking-wide bg-[#F4C430]/10 px-2 py-1 rounded">
+                      <Link to="/admin" onClick={closeMobileMenu} className="text-[#F4C430] text-xs font-bold uppercase tracking-wide bg-[#F4C430]/10 px-2 py-1 rounded">
                         {t('ui.admin')}
                       </Link>
                     )}
                   </div>
                   <button
-                    onClick={() => { logout(); setMobileMenuOpen(false); }}
+                    onClick={() => { logout(); closeMobileMenu(); }}
                     className="flex items-center justify-center gap-2 w-full bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white border border-red-500/30 p-3 rounded-lg font-bold transition-colors"
                   >
                     <LogOut className="w-5 h-5" /> {t('ui.logout')}
@@ -351,7 +384,7 @@ const Header = () => {
                 <Link
                   to="/auth"
                   className="flex items-center justify-center gap-2 w-full bg-white/10 text-white border border-white/20 p-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all"
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={closeMobileMenu}
                 >
                   <User className="w-5 h-5" /> {t('ui.loginRegister')}
                 </Link>
@@ -361,7 +394,7 @@ const Header = () => {
                 to="/donation"
                 className="flex items-center justify-center gap-2 w-full bg-[#F4C430] text-[#111111] p-4 rounded-xl font-extrabold text-lg"
                 style={getFont()}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={closeMobileMenu}
               >
                 {t('nav.donation')}
                 <ChevronRight className="w-5 h-5" />
@@ -369,10 +402,8 @@ const Header = () => {
             </div>
           </div>
         </div>
-      </header>
-
       {/* --- INVISIBLE SPACER --- */}
-      <div className="h-[68px] md:h-[88px] w-full shrink-0"></div>
+      <div className="h-[68px] w-full shrink-0 md:h-[76px] xl:h-[88px]"></div>
     </>
   );
 };

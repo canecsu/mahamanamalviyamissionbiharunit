@@ -53,7 +53,7 @@ const About = () => {
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="relative z-10 rounded-2xl shadow-xl w-full object-cover object-top h-[360px] sm:h-[450px] lg:h-[550px]"
+                className="relative z-10 h-[360px] w-full rounded-2xl bg-gray-100 object-contain object-top shadow-xl sm:h-[450px] lg:h-[550px] lg:object-cover"
               />
             </div>
             <div className="space-y-8">
