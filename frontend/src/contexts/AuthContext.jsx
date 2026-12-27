@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
+import { getConsentedVisitorId } from '../visitorAnalytics';
 
 const API_BASE_URL = process.env.NODE_ENV === 'production'
   ? '/api'
@@ -52,7 +53,7 @@ export const AuthProvider = ({ children }) => {
     const response = await fetch(`${API_BASE_URL}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
+      body: JSON.stringify({ email, password, visitor_id: getConsentedVisitorId() })
     });
 
     if (!response.ok) {
@@ -71,7 +72,7 @@ export const AuthProvider = ({ children }) => {
     const response = await fetch(`${API_BASE_URL}/auth/google`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ credential })
+      body: JSON.stringify({ credential, visitor_id: getConsentedVisitorId() })
     });
     const data = await response.json();
     if (!response.ok) {
@@ -116,5 +117,4 @@ export const AuthProvider = ({ children }) => {
     </AuthContext.Provider>
   );
 };
-
 

@@ -68,4 +68,7 @@ export function fetchBlogBySlug(slug) {
   return request(`/blogs/slug/${slug}`);
 }
 
+export function fetchVisitorAnalytics() {
+  return request('/admin/analytics', { headers: headers(false) });
+}
 

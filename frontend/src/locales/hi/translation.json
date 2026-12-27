@@ -446,6 +446,7 @@
   "admin": {
     "navigation": {
       "dashboard": "नियंत्रण पटल",
+      "analytics": "आगंतुक आँकड़े",
       "pages": "पृष्ठ",
       "gallery": "चित्र दीर्घा",
       "members": "सदस्य",

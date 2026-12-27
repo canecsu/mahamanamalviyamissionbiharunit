@@ -3,16 +3,18 @@ import { Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from
 import {
   BookOpenText, CalendarDays, ChevronRight, FileText, Flag, HeartHandshake,
   Image, LayoutDashboard, LogOut, Menu, Newspaper, PenLine, ShieldCheck,
-  ShoppingBag, UserRound, UsersRound, Video, X, ExternalLink,
+  ShoppingBag, UserRound, UsersRound, Video, X, ExternalLink, BarChart3,
 } from "lucide-react";
 import { useAuth } from "../contexts/AuthContext";
 import { useTranslation } from "react-i18next";
 import Dashboard from "./Dashboard";
 import PagesManager from "./PagesManager";
+import VisitorAnalytics from "./VisitorAnalytics";
 import "./admin.css";
 
 const navigation = [
   { label: "dashboard", path: "/admin", icon: LayoutDashboard, end: true },
+  { label: "analytics", path: "/admin/analytics", icon: BarChart3 },
   { label: "pages", path: "/admin/pages", icon: FileText },
   { label: "gallery", path: "/admin/gallery", icon: Image },
   { label: "members", path: "/admin/members", icon: UsersRound },
@@ -130,6 +132,7 @@ export default function AdminApp() {
           <AdminLayout>
             <Routes>
               <Route path="" element={<Dashboard />} />
+              <Route path="analytics" element={<VisitorAnalytics />} />
               <Route path="pages" element={<PagesManager type="pages" />} />
               <Route path="gallery" element={<PagesManager type="gallery" />} />
               <Route path="members" element={<PagesManager type="members" />} />

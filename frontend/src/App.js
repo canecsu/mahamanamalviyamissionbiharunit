@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 // Layout Components
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import VisitorConsent from "./components/VisitorConsent";
 import ScrollToTop from "./components/ScrollToTop";
 
 // Auth Context
@@ -114,6 +115,7 @@ function Shell() {
 
       {/* Hide standard Footer on Admin routes */}
       {!admin && <Footer />}
+      {!admin && <VisitorConsent />}
 
       <a href="https://wa.me/917209329329" target="_blank" rel="noopener noreferrer" aria-label={t('ui.whatsappContact')} title={t('ui.whatsappContact')} className="fixed bottom-4 right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-[#111111] text-[#F4C430] shadow-lg ring-2 ring-[#F4C430] transition-transform hover:scale-110 md:bottom-7 md:right-7 md:h-12 md:w-12">
         <MessageCircle className="h-5 w-5 md:h-6 md:w-6" />
@@ -143,4 +145,3 @@ function App() {
 }
 
 export default App;
-

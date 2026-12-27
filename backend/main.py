@@ -3,7 +3,8 @@ import secrets
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Literal, Optional
+from uuid import UUID
 
 import jwt
 from google.auth import exceptions as google_exceptions
@@ -35,6 +36,7 @@ ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 Days
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 security = HTTPBearer()
+optional_security = HTTPBearer(auto_error=False)
 
 app = FastAPI(title="Mahamana Admin API")
 
@@ -67,9 +69,20 @@ class UserCreate(BaseModel):
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
+    visitor_id: Optional[UUID] = None
 
 class GoogleLogin(BaseModel):
     credential: str = Field(min_length=20)
+    visitor_id: Optional[UUID] = None
+
+class VisitorVisit(BaseModel):
+    visitor_id: UUID
+    device_type: Literal["mobile", "tablet", "computer"]
+    marketing_consent: bool = False
+    analytics_consent: bool
+
+class VisitorChoice(BaseModel):
+    visitor_id: UUID
 
 class Token(BaseModel):
     access_token: str
@@ -254,7 +267,7 @@ def login_user(payload: UserLogin):
     
     access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
     access_token = create_access_token(
-        data={"sub": user["email"], "role": user["role"]},
+        data={"sub": user["email"], "role": user["role"], "provider": "password"},
         expires_delta=access_token_expires
     )
     
@@ -264,7 +277,9 @@ def login_user(payload: UserLogin):
         "name": user["name"],
         "role": user["role"]
     }
-    
+    if payload.visitor_id:
+        link_visitor_to_account(payload.visitor_id, user["id"], "password")
+
     return {"access_token": access_token, "token_type": "bearer", "user": user_info}
 
 @app.post("/auth/google", response_model=Token)
@@ -316,14 +331,105 @@ def login_with_google(payload: GoogleLogin):
             user = handle_db_response(created, single=True)
 
     access_token = create_access_token(
-        data={"sub": user["email"], "role": user["role"]},
+        data={"sub": user["email"], "role": user["role"], "provider": "google"},
         expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
     )
+    if payload.visitor_id:
+        link_visitor_to_account(payload.visitor_id, user["id"], "google")
     return {
         "access_token": access_token,
         "token_type": "bearer",
         "user": {"id": user.get("id"), "email": user["email"], "name": user["name"], "role": user["role"]},
     }
+
+def link_visitor_to_account(visitor_id: UUID, user_id: str, provider: str):
+    existing = supabase.table("website_visitors").select("marketing_consent").eq("visitor_id", str(visitor_id)).execute()
+    if not existing.data:
+        return
+    update = {"login_provider": provider}
+    if existing.data[0]["marketing_consent"]:
+        update["account_user_id"] = user_id
+    supabase.table("website_visitors").update(update).eq("visitor_id", str(visitor_id)).execute()
+
+@app.post("/analytics/visit")
+def record_visitor_visit(payload: VisitorVisit, credentials: Optional[HTTPAuthorizationCredentials] = Depends(optional_security)):
+    if not payload.analytics_consent:
+        raise HTTPException(status_code=400, detail="Analytics consent is required")
+    visitor_id = str(payload.visitor_id)
+    provider = None
+    account_user_id = None
+    if credentials:
+        try:
+            token_data = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
+            claimed_provider = token_data.get("provider")
+            if claimed_provider in ("google", "apple", "password"):
+                provider = claimed_provider
+            if payload.marketing_consent and token_data.get("sub"):
+                account = supabase.table("users").select("id").eq("email", token_data["sub"]).execute().data or []
+                if account:
+                    account_user_id = account[0]["id"]
+        except jwt.PyJWTError:
+            pass
+    existing = supabase.table("website_visitors").select("visit_count,marketing_consent").eq("visitor_id", visitor_id).execute()
+    now = datetime.now(timezone.utc).isoformat()
+    if existing.data:
+        previous = existing.data[0]
+        update = {
+            "device_type": payload.device_type,
+            "last_seen_at": now,
+            "visit_count": previous["visit_count"] + 1,
+            "marketing_consent": payload.marketing_consent,
+            "consent_version": "2026-12-27",
+        }
+        if previous["marketing_consent"] != payload.marketing_consent:
+            update["consented_at"] = now
+        if not payload.marketing_consent:
+            update["account_user_id"] = None
+        elif account_user_id:
+            update["account_user_id"] = account_user_id
+        if provider:
+            update["login_provider"] = provider
+        supabase.table("website_visitors").update(update).eq("visitor_id", visitor_id).execute()
+    else:
+        supabase.table("website_visitors").insert({
+            "visitor_id": visitor_id,
+            "device_type": payload.device_type,
+            "marketing_consent": payload.marketing_consent,
+            "consented_at": now,
+            "consent_version": "2026-12-27",
+            "login_provider": provider,
+            "account_user_id": account_user_id,
+        }).execute()
+    return {"recorded": True}
+
+@app.post("/analytics/withdraw")
+def withdraw_visitor_consent(payload: VisitorChoice):
+    supabase.table("website_visitors").delete().eq("visitor_id", str(payload.visitor_id)).execute()
+    return {"removed": True}
+
+@app.get("/admin/analytics", dependencies=[Depends(require_admin)])
+def get_visitor_analytics():
+    table = "website_visitors"
+    total = supabase.table(table).select("visitor_id", count="exact").limit(1).execute().count or 0
+    device_counts = {}
+    for device in ("mobile", "tablet", "computer"):
+        result = supabase.table(table).select("visitor_id", count="exact").eq("device_type", device).limit(1).execute()
+        device_counts[device] = result.count or 0
+    provider_counts = {}
+    for provider in ("google", "apple", "password"):
+        result = supabase.table(table).select("visitor_id", count="exact").eq("login_provider", provider).limit(1).execute()
+        provider_counts[provider] = result.count or 0
+    marketing = supabase.table(table).select("visitor_id", count="exact").eq("marketing_consent", True).limit(1).execute().count or 0
+    recent = supabase.table(table).select("visitor_id,device_type,first_seen_at,last_seen_at,visit_count,marketing_consent,login_provider,account_user_id").order("last_seen_at", desc=True).limit(100).execute().data or []
+    opted_in_ids = [row["account_user_id"] for row in recent if row["marketing_consent"] and row["account_user_id"]]
+    emails = {}
+    if opted_in_ids:
+        users = supabase.table("users").select("id,email").in_("id", opted_in_ids).execute().data or []
+        emails = {str(user["id"]): user["email"] for user in users}
+    for row in recent:
+        row["email"] = emails.get(str(row["account_user_id"])) if row["marketing_consent"] else None
+        row.pop("account_user_id", None)
+    return {"total_visitors": total, "by_device": device_counts, "by_provider": provider_counts, "marketing_opted_in": marketing, "recent": recent}
 
 @app.get("/auth/me")
 def get_my_profile(current_user: dict = Depends(get_current_user)):
@@ -440,4 +546,3 @@ def get_client_dashboard(current_user: dict = Depends(get_current_user)):
         "message": f"Welcome to the client portal, {current_user['name']}!",
         "role": current_user['role']
     }
-

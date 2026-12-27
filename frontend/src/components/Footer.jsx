@@ -133,6 +133,7 @@ const Footer = () => {
           <p className="text-gray-500 text-sm text-center md:text-left" style={getFont()}>
             {t('footer.copyright', { year: new Date().getFullYear() })}
             {' · '}<Link to="/privacy" className="hover:text-white underline-offset-4 hover:underline">{currentLanguage === 'hi' ? 'गोपनीयता सूचना' : 'Privacy Notice'}</Link>
+            {' · '}<button type="button" onClick={() => window.dispatchEvent(new Event('mmm:privacy-settings'))} className="hover:text-white underline-offset-4 hover:underline">{currentLanguage === 'hi' ? 'गोपनीयता सेटिंग' : 'Privacy settings'}</button>
           </p>
           
           <p className="text-gray-400 text-sm text-center md:text-right" style={getFont()}>
@@ -150,4 +151,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

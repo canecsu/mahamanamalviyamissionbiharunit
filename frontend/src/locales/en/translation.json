@@ -446,6 +446,7 @@
   "admin": {
     "navigation": {
       "dashboard": "Dashboard",
+      "analytics": "Visitors",
       "pages": "Pages",
       "gallery": "Gallery",
       "members": "Members",
