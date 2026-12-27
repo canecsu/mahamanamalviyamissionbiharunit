@@ -28,7 +28,9 @@ i18n
 
 const updateDocumentLanguage = (language) => {
   document.documentElement.lang = language === 'hi' ? 'hi' : 'en';
-  document.title = i18n.t('header.title');
+  document.title = language === 'hi'
+    ? 'महामना मालवीय मिशन बिहार इकाई | आधिकारिक वेबसाइट'
+    : 'Mahamana Malaviya Mission Bihar Unit | Official Website';
 };
 
 updateDocumentLanguage(i18n.language);

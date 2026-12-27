@@ -20,6 +20,11 @@ export default function BlogDetail() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [slug]);
+  useEffect(() => {
+    if (!blog?.title) return undefined;
+    document.title = `${blog.title} | ${i18n.language === 'hi' ? 'महामना मालवीय मिशन बिहार इकाई' : 'Mahamana Malaviya Mission Bihar Unit'}`;
+    return () => { document.title = i18n.language === 'hi' ? 'महामना मालवीय मिशन बिहार इकाई | आधिकारिक वेबसाइट' : 'Mahamana Malaviya Mission Bihar Unit | Official Website'; };
+  }, [blog, i18n.language]);
   if (loading) return <section className="flex min-h-[50vh] items-center justify-center" role="status" aria-label={t("ui.loading")}><span className="h-12 w-12 animate-spin rounded-full border-4 border-[#F4C430] border-t-[#171717]" /></section>;
   if (error || !blog) return <section className="mx-auto flex min-h-[50vh] max-w-3xl flex-col items-center justify-center px-4 py-16 text-center"><h1 className="mb-3 text-3xl font-bold">{error === "Blog not found" ? t("ui.blogNotFound") : t("ui.blogLoadError")}</h1><p className="mb-7 text-gray-600">{error === "Blog not found" ? t("ui.blogNotFoundHint") : t("ui.contentLoadError")}</p><Link to="/blog" className="rounded-lg bg-[#F4C430] px-6 py-3 font-semibold text-black hover:bg-[#e0ae15]">{t("ui.backToBlogs")}</Link></section>;
   const date = blog.date || blog.created_at;
