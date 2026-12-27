@@ -43,7 +43,7 @@ const Footer = () => {
               {[
                 { icon: Facebook, href: 'https://www.facebook.com/profile.php?id=100095027776223', label: 'Facebook' },
                 { icon: Instagram, href: 'https://www.instagram.com/mahamana_malviya_mission_bihar/', label: 'Instagram' },
-                { icon: Youtube, href: 'https://www.youtube.com/@MahamanaMalviyaMissionBihar/shorts', label: 'YouTube' }
+                { icon: Youtube, href: 'https://www.youtube.com/@MahamanaMalviyaMissionBihar', label: 'YouTube' }
               ].map((social, idx) => (
                 <a 
                   key={idx} 

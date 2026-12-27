@@ -107,7 +107,7 @@ const Contact = () => {
               {[
                 { label: 'Facebook', icon: Facebook, href: 'https://www.facebook.com/profile.php?id=100095027776223' },
                 { label: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/mahamana_malviya_mission_bihar/' },
-                { label: 'YouTube', icon: Youtube, href: 'https://www.youtube.com/@MahamanaMalviyaMissionBihar/shorts' }
+                { label: 'YouTube', icon: Youtube, href: 'https://www.youtube.com/@MahamanaMalviyaMissionBihar' }
               ].map(({ label, icon: Icon, href }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
                    className="w-11 h-11 rounded-full border border-[#F4C430] text-[#111111] flex items-center justify-center hover:bg-[#F4C430] transition-colors">
