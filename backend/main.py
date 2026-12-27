@@ -1,14 +1,14 @@
 import os
-import base64
-import json
-import logging
+import secrets
 
-import httpx
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
 import jwt
+from google.auth import exceptions as google_exceptions
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token as google_id_token
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,6 +26,10 @@ SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "your-supabase-service-role-key")
 
 # --- AUTH CONFIGURATION ---
 SECRET_KEY = os.environ.get("SECRET_KEY", "your-super-secret-jwt-key-change-in-production")
+GOOGLE_CLIENT_ID = os.environ.get(
+    "GOOGLE_CLIENT_ID",
+    "242055904453-m4vakbs3bbtug1ck3dt7f7q5qtb5torp.apps.googleusercontent.com",
+).strip()
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24 * 7  # 7 Days
 
@@ -34,60 +38,15 @@ security = HTTPBearer()
 
 app = FastAPI(title="Mahamana Admin API")
 
-# Read-only diagnostic: check which API key *category* the server is using.
-# Never print the key, JWT payload, response body, or request headers.
-_key_logger = logging.getLogger("mahamana.supabase.key_audit")
-
-
-def _server_key_category(value: str) -> str:
-    if value.startswith("sb_secret_"):
-        return "modern-secret"
-    if value.startswith("sb_publishable_"):
-        return "modern-publishable"
-    if value.count(".") == 2:
-        try:
-            payload_segment = value.split(".")[1]
-            decoded = base64.urlsafe_b64decode(payload_segment + "=" * (-len(payload_segment) % 4))
-            role = json.loads(decoded.decode("utf-8")).get("role")
-            if role == "service_role":
-                return "legacy-service-role"
-            if role == "anon":
-                return "legacy-anon"
-            return "legacy-jwt-other-role"
-        except (ValueError, UnicodeError, TypeError):
-            return "jwt-unrecognized"
-    return "unknown"
-
-
-@app.on_event("startup")
-async def _check_supabase_server_key():
-    # Supabase's REST OpenAPI root accepts privileged server keys;
-    # this request performs no database mutation and logs no credentials.
-    _key_logger.warning(
-        "Supabase server credential category=%s; surrounding_whitespace=%s",
-        _server_key_category(SUPABASE_KEY),
-        SUPABASE_KEY != SUPABASE_KEY.strip(),
-    )
-    try:
-        async with httpx.AsyncClient(timeout=8) as client:
-            response = await client.get(
-                SUPABASE_URL.rstrip("/") + "/rest/v1/",
-                headers={"apikey": SUPABASE_KEY, "Accept": "application/openapi+json"},
-            )
-        _key_logger.warning("Supabase privileged API probe HTTP status=%s", response.status_code)
-    except httpx.HTTPError:
-        _key_logger.warning("Supabase privileged API probe could not connect")
-
-
-
-# ==========================================
-# THE SILVER BULLET CORS FIX
-# ==========================================
-# Since we are using Bearer tokens in headers, we don't need credentials=True.
-# This allows us to use a wildcard "*" safely and stops Vercel CORS blocking.
+# The production frontend calls the API through its same-origin Vercel proxy.
+# Allow only the public site and the local development frontend for direct calls.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://mahamanamalviyamissionbiharunit.org",
+        "https://www.mahamanamalviyamissionbiharunit.org",
+        "http://localhost:3000",
+    ],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -108,6 +67,9 @@ class UserCreate(BaseModel):
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
+
+class GoogleLogin(BaseModel):
+    credential: str = Field(min_length=20)
 
 class Token(BaseModel):
     access_token: str
@@ -305,6 +267,64 @@ def login_user(payload: UserLogin):
     
     return {"access_token": access_token, "token_type": "bearer", "user": user_info}
 
+@app.post("/auth/google", response_model=Token)
+def login_with_google(payload: GoogleLogin):
+    if not GOOGLE_CLIENT_ID:
+        raise HTTPException(status_code=503, detail="Google sign-in is not configured")
+
+    try:
+        identity = google_id_token.verify_oauth2_token(
+            payload.credential, google_requests.Request(), GOOGLE_CLIENT_ID
+        )
+    except (ValueError, google_exceptions.TransportError):
+        raise HTTPException(status_code=401, detail="Invalid Google sign-in token")
+
+    if identity.get("iss") not in ("accounts.google.com", "https://accounts.google.com"):
+        raise HTTPException(status_code=401, detail="Invalid Google token issuer")
+    if identity.get("email_verified") is not True or not identity.get("sub"):
+        raise HTTPException(status_code=401, detail="Google email is not verified")
+
+    email = (identity.get("email") or "").strip().lower()
+    if not email:
+        raise HTTPException(status_code=401, detail="Google account has no email")
+
+    google_sub = identity["sub"]
+    by_google = supabase.table("users").select("*").eq("google_sub", google_sub).execute()
+    if by_google.data:
+        user = by_google.data[0]
+    else:
+        by_email = supabase.table("users").select("*").eq("email", email).execute()
+        if by_email.data:
+            user = by_email.data[0]
+            if user.get("google_sub") and user["google_sub"] != google_sub:
+                raise HTTPException(status_code=409, detail="This email is linked to another Google account")
+            # Google is authoritative for Gmail addresses. Other existing accounts
+            # must be linked through a separate authenticated flow.
+            if not email.endswith("@gmail.com"):
+                raise HTTPException(status_code=409, detail="Sign in with your password for this email")
+            updated = supabase.table("users").update({"google_sub": google_sub}).eq("id", user["id"]).execute()
+            user = handle_db_response(updated, single=True)
+        else:
+            user_doc = with_timestamps({
+                "email": email,
+                "google_sub": google_sub,
+                "password_hash": get_password_hash(secrets.token_urlsafe(32)),
+                "name": identity.get("name") or email.split("@")[0],
+                "role": "client",
+            })
+            created = supabase.table("users").insert(user_doc).execute()
+            user = handle_db_response(created, single=True)
+
+    access_token = create_access_token(
+        data={"sub": user["email"], "role": user["role"]},
+        expires_delta=timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+    )
+    return {
+        "access_token": access_token,
+        "token_type": "bearer",
+        "user": {"id": user.get("id"), "email": user["email"], "name": user["name"], "role": user["role"]},
+    }
+
 @app.get("/auth/me")
 def get_my_profile(current_user: dict = Depends(get_current_user)):
     current_user.pop("password_hash", None)
@@ -420,3 +440,4 @@ def get_client_dashboard(current_user: dict = Depends(get_current_user)):
         "message": f"Welcome to the client portal, {current_user['name']}!",
         "role": current_user['role']
     }
+

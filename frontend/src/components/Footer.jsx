@@ -132,6 +132,7 @@ const Footer = () => {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 text-sm text-center md:text-left" style={getFont()}>
             {t('footer.copyright', { year: new Date().getFullYear() })}
+            {' · '}<Link to="/privacy" className="hover:text-white underline-offset-4 hover:underline">{currentLanguage === 'hi' ? 'गोपनीयता सूचना' : 'Privacy Notice'}</Link>
           </p>
           
           <p className="text-gray-400 text-sm text-center md:text-right" style={getFont()}>
@@ -149,3 +150,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext'; 
 import { Mail, Lock, User, AlertCircle, ArrowRight, ShieldCheck } from 'lucide-react';
 
 const AuthPage = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isLogin, setIsLogin] = useState(true);
-  const { login, register } = useAuth();
+  const { login, loginWithGoogle, register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
   const from = location.state?.from?.pathname || '/';
+  const googleClientId = process.env.REACT_APP_GOOGLE_CLIENT_ID || '242055904453-m4vakbs3bbtug1ck3dt7f7q5qtb5torp.apps.googleusercontent.com';
+  const googleButtonRef = useRef(null);
+  const googleCallbackRef = useRef(null);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -51,6 +54,46 @@ const AuthPage = () => {
       setStatus({ loading: false, error: error.message });
     }
   };
+
+  googleCallbackRef.current = async (credential) => {
+    setStatus({ loading: true, error: null });
+    try {
+      const signedInUser = await loginWithGoogle(credential);
+      navigate(signedInUser.role === 'admin' ? '/admin' : from, { replace: true });
+    } catch (error) {
+      setStatus({ loading: false, error: error.message });
+    }
+  };
+
+  useEffect(() => {
+    if (!googleClientId) return undefined;
+    const renderGoogleButton = () => {
+      if (!window.google?.accounts?.id || !googleButtonRef.current) return;
+      window.google.accounts.id.initialize({
+        client_id: googleClientId,
+        callback: ({ credential }) => {
+          if (credential) googleCallbackRef.current?.(credential);
+        }
+      });
+      googleButtonRef.current.replaceChildren();
+      window.google.accounts.id.renderButton(googleButtonRef.current, {
+        type: 'standard', theme: 'outline', size: 'large', text: 'continue_with',
+        shape: 'rectangular', width: 320
+      });
+    };
+    let script = document.querySelector('script[data-google-identity]');
+    if (!script) {
+      script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.dataset.googleIdentity = 'true';
+      document.head.appendChild(script);
+    }
+    script.addEventListener('load', renderGoogleButton);
+    renderGoogleButton();
+    return () => script.removeEventListener('load', renderGoogleButton);
+  }, [googleClientId]);
 
   const toggleMode = () => {
     setIsLogin(!isLogin);
@@ -167,6 +210,16 @@ const AuthPage = () => {
               </button>
             </div>
           </form>
+          {googleClientId && (
+            <div className="mt-6">
+              <div className="flex items-center gap-3 text-sm text-gray-500 mb-5">
+                <span className="h-px flex-1 bg-gray-200" />
+                <span>{i18n.language.startsWith('hi') ? 'या Google से जारी रखें' : 'Or continue with Google'}</span>
+                <span className="h-px flex-1 bg-gray-200" />
+              </div>
+              <div ref={googleButtonRef} className="flex justify-center min-h-10" />
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -174,3 +227,4 @@ const AuthPage = () => {
 };
 
 export default AuthPage;
+

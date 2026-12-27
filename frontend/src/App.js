@@ -32,6 +32,7 @@ import EventDetail from "./pages/EventDetail";
 import VideoTour from "./pages/VideoTour";
 import Store from "./pages/Store";
 import AuthPage from "./pages/AuthPage"; // Make sure this is imported!
+import Privacy from "./pages/Privacy";
 
 // ==========================================
 // Protected Route Wrapper
@@ -94,6 +95,7 @@ function Shell() {
           <Route path="/join" element={<Join />} />
           <Route path="/donation" element={<Donation />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
           
           {/* Authentication Route */}
           <Route path="/auth" element={<AuthPage />} />
