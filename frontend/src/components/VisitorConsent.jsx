@@ -40,7 +40,7 @@ export default function VisitorConsent() {
     };
     window.addEventListener('mmm:privacy-settings', showSettings);
     return () => window.removeEventListener('mmm:privacy-settings', showSettings);
-  }, []);
+  }, [c.error]);
 
   async function save(allowed) {
     setBusy(true);

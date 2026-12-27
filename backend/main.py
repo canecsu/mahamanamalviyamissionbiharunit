@@ -349,7 +349,9 @@ def link_visitor_to_account(visitor_id: UUID, user_id: str, provider: str):
         return
     update = {"login_provider": provider}
     if existing.data[0]["marketing_consent"]:
-        update["account_user_id"] = user_id
+        verified = supabase.table("users").select("google_sub").eq("id", user_id).execute().data or []
+        if verified and verified[0].get("google_sub"):
+            update["account_user_id"] = user_id
     supabase.table("website_visitors").update(update).eq("visitor_id", str(visitor_id)).execute()
 
 @app.post("/analytics/visit")
@@ -366,8 +368,8 @@ def record_visitor_visit(payload: VisitorVisit, credentials: Optional[HTTPAuthor
             if claimed_provider in ("google", "apple", "password"):
                 provider = claimed_provider
             if payload.marketing_consent and token_data.get("sub"):
-                account = supabase.table("users").select("id").eq("email", token_data["sub"]).execute().data or []
-                if account:
+                account = supabase.table("users").select("id,google_sub").eq("email", token_data["sub"]).execute().data or []
+                if account and account[0].get("google_sub"):
                     account_user_id = account[0]["id"]
         except jwt.PyJWTError:
             pass
@@ -425,8 +427,8 @@ def get_visitor_analytics():
     opted_in_ids = [row["account_user_id"] for row in recent if row["marketing_consent"] and row["account_user_id"]]
     emails = {}
     if opted_in_ids:
-        users = supabase.table("users").select("id,email").in_("id", opted_in_ids).execute().data or []
-        emails = {str(user["id"]): user["email"] for user in users}
+        users = supabase.table("users").select("id,email,google_sub").in_("id", opted_in_ids).execute().data or []
+        emails = {str(user["id"]): user["email"] for user in users if user.get("google_sub")}
     for row in recent:
         row["email"] = emails.get(str(row["account_user_id"])) if row["marketing_consent"] else None
         row.pop("account_user_id", None)
