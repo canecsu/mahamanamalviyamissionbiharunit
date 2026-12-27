@@ -16,10 +16,12 @@ function newVisitorId() {
 }
 
 const LOAD_ID = newVisitorId();
+let visitInFlight = null;
 
 export const getVisitorChoice = () => localStorage.getItem(CHOICE_KEY);
 export const getMarketingChoice = () => localStorage.getItem(MARKETING_KEY) === 'yes';
 export const getConsentedVisitorId = () => getVisitorChoice() === 'yes' ? localStorage.getItem(ID_KEY) : null;
+export const hasPendingWithdrawal = () => getVisitorChoice() === 'no' && !!localStorage.getItem(ID_KEY);
 
 function deviceType() {
   const agent = navigator.userAgent || '';
@@ -31,25 +33,32 @@ function deviceType() {
 
 export async function recordConsentedVisit(force = false) {
   if (getVisitorChoice() !== 'yes') return;
-  if (!force && sessionStorage.getItem(SENT_KEY) === LOAD_ID) return;
+  if (visitInFlight) await visitInFlight;
+  const countVisit = sessionStorage.getItem(SENT_KEY) !== LOAD_ID;
+  if (!force && !countVisit) return;
   let visitorId = localStorage.getItem(ID_KEY);
   if (!visitorId) {
     visitorId = newVisitorId();
     localStorage.setItem(ID_KEY, visitorId);
   }
   const token = localStorage.getItem('access_token');
-  const response = await fetch(`${API_BASE}/analytics/visit`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-    body: JSON.stringify({
-      visitor_id: visitorId,
-      device_type: deviceType(),
-      marketing_consent: getMarketingChoice(),
-      analytics_consent: true
-    })
-  });
-  if (!response.ok) throw new Error('Visit could not be saved');
-  sessionStorage.setItem(SENT_KEY, LOAD_ID);
+  const task = (async () => {
+    const response = await fetch(`${API_BASE}/analytics/visit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify({
+        visitor_id: visitorId,
+        device_type: deviceType(),
+        marketing_consent: getMarketingChoice(),
+        analytics_consent: true,
+        count_visit: countVisit
+      })
+    });
+    if (!response.ok) throw new Error('Visit could not be saved');
+    sessionStorage.setItem(SENT_KEY, LOAD_ID);
+  })();
+  visitInFlight = task;
+  try { await task; } finally { if (visitInFlight === task) visitInFlight = null; }
 }
 
 export function allowVisitorTracking(marketing) {
@@ -62,6 +71,9 @@ export async function declineVisitorTracking() {
   const visitorId = localStorage.getItem(ID_KEY);
   localStorage.setItem(CHOICE_KEY, 'no');
   localStorage.setItem(MARKETING_KEY, 'no');
+  if (visitInFlight) {
+    try { await visitInFlight; } catch (_error) {}
+  }
   if (visitorId) {
     const response = await fetch(`${API_BASE}/analytics/withdraw`, {
       method: 'POST',

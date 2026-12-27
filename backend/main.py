@@ -80,6 +80,7 @@ class VisitorVisit(BaseModel):
     device_type: Literal["mobile", "tablet", "computer"]
     marketing_consent: bool = False
     analytics_consent: bool
+    count_visit: bool = True
 
 class VisitorChoice(BaseModel):
     visitor_id: UUID
@@ -377,7 +378,7 @@ def record_visitor_visit(payload: VisitorVisit, credentials: Optional[HTTPAuthor
         update = {
             "device_type": payload.device_type,
             "last_seen_at": now,
-            "visit_count": previous["visit_count"] + 1,
+            "visit_count": previous["visit_count"] + (1 if payload.count_visit else 0),
             "marketing_consent": payload.marketing_consent,
             "consent_version": "2026-12-27",
         }

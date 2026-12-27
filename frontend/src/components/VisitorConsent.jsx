@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { allowVisitorTracking, declineVisitorTracking, getMarketingChoice, getVisitorChoice, recordConsentedVisit } from '../visitorAnalytics';
+import { allowVisitorTracking, declineVisitorTracking, getMarketingChoice, getVisitorChoice, hasPendingWithdrawal, recordConsentedVisit } from '../visitorAnalytics';
 
 const wording = {
   hi: {
@@ -25,13 +25,14 @@ const wording = {
 export default function VisitorConsent() {
   const { i18n } = useTranslation();
   const c = wording[i18n.language?.startsWith('hi') ? 'hi' : 'en'];
-  const [open, setOpen] = useState(() => !getVisitorChoice());
+  const [open, setOpen] = useState(() => !getVisitorChoice() || hasPendingWithdrawal());
   const [marketing, setMarketing] = useState(getMarketingChoice);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (getVisitorChoice() === 'yes') recordConsentedVisit().catch(() => {});
+    if (hasPendingWithdrawal()) declineVisitorTracking().then(() => setOpen(false)).catch(() => { setOpen(true); setError(c.error); });
     const showSettings = () => {
       setMarketing(getMarketingChoice());
       setError('');
@@ -60,7 +61,7 @@ export default function VisitorConsent() {
     <aside role="region" aria-label={c.settings} className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-2xl rounded-2xl border-2 border-[#F4C430] bg-[#111111] p-5 text-white shadow-2xl sm:bottom-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <h2 className="text-xl font-bold text-[#F4C430]">{c.title}</h2>
-        {getVisitorChoice() && <button type="button" onClick={() => setOpen(false)} aria-label={c.close} className="text-sm text-gray-300 hover:text-white">×</button>}
+        {getVisitorChoice() && !hasPendingWithdrawal() && <button type="button" onClick={() => setOpen(false)} aria-label={c.close} className="text-sm text-gray-300 hover:text-white">×</button>}
       </div>
       <p className="mt-2 text-sm leading-6 text-gray-100">{c.description}</p>
       <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-lg border border-white/20 p-3 text-sm leading-6">
